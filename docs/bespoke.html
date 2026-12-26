@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ONDITI | Bespoke Designs</title>
+
+<style>
+
+/* =========================
+   ONDITI BESPOKE
+========================= */
+
+:root{
+    --burgundy:#501526;
+    --burgundy-dark:#35101B;
+    --gold:#C6A15A;
+    --ivory:#F8F5F0;
+    --camel:#B89A76;
+    --pink:#E8C9CC;
+    --blue:#C3D8E6;
+    --green:#82967A;
+    --black:#181818;
+    --white:#FFFFFF;
+    --grey:#777777;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI',Arial,sans-serif;
+    background:var(--ivory);
+    color:var(--black);
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+img{
+    max-width:100%;
+}
+
+/* ANNOUNCEMENT */
+
+.announcement{
+    background:var(--burgundy-dark);
+    color:white;
+    text-align:center;
+    padding:12px;
+    font-size:11px;
+    letter-spacing:3px;
+}
+
+/* HEADER */
+
+header{
+    text-align:center;
+    padding:30px 15px;
+}
+
+.logo{
+    width:75px;
+    height:75px;
+    object-fit:contain;
+    display:block;
+    margin:auto auto 12px;
+}
+
+.brand{
+    font-family:Georgia,serif;
+    font-size:43px;
+    letter-spacing:8px;
+    color:var(--burgundy);
+}
+
+.tagline{
+    letter-spacing:4px;
+    font-size:12px;
+    color:var(--gold);
+    margin-top:10px;
+}
+
+/* NAVIGATION */
+
+nav{
+    background:var(--black);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:16px;
+    padding:22px;
+}
+
+nav a{
+    color:white;
+    font-size:12px;
+    letter-spacing:2px;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:var(--gold);
+}
+
+nav .cart-link{
+    color:var(--gold);
+}
+
+/* HERO */
+
+.hero{
+    min-height:600px;
+
+    background:
+    linear-gradient(rgba(50,10,25,.55),rgba(50,10,25,.65)),
+    url('images/bespoke.jpeg');
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+    padding:50px 20px;
+    color:white;
+}
+
+.hero-content{
+    max-width:850px;
+}
+
+.hero-label{
+    color:var(--gold);
+    font-size:12px;
+    letter-spacing:5px;
+    margin-bottom:25px;
+}
+
+.hero h2{
+    font-family:Georgia,serif;
+    font-size:65px;
+    font-weight:normal;
+    line-height:1.2;
+    margin-bottom:25px;
+}
+
+.hero p{
+    max-width:700px;
+    margin:auto;
+    line-height:2;
+    font-size:15px;
+}
+
+.hero-buttons{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+    margin-top:35px;
+}
+
+.btn{
+    display:inline-block;
+    padding:16px 28px;
+    font-size:12px;
+    letter-spacing:2px;
+    transition:.3s;
+    cursor:pointer;
+}
+
+.btn-gold{
+    background:var(--gold);
+    color:var(--black);
+    border:1px solid var(--gold);
+}
+
+.btn-outline{
+    border:1px solid white;
+    color:white;
+    background:transparent;
+}
+
+.btn:hover{
+    background:var(--burgundy);
+    color:white;
+}
+
+/* INTRO */
+
+.intro{
+    text-align:center;
+    padding:85px 20px 60px;
+}
+
+.intro-label{
+    color:var(--gold);
+    letter-spacing:5px;
+    font-size:12px;
+    margin-bottom:20px;
+}
+
+.intro h2{
+    font-family:Georgia,serif;
+    font-weight:normal;
+    font-size:42px;
+    color:var(--burgundy);
+}
+
+.intro p{
+    max-width:750px;
+    margin:20px auto 0;
+    color:var(--grey);
+    line-height:2;
+}
+
+/* HOW IT WORKS */
+
+.process{
+    padding:30px 5% 90px;
+}
+
+.process-header{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.process-header h2{
+    font-family:Georgia,serif;
+    font-size:38px;
+    color:var(--burgundy);
+    font-weight:normal;
+}
+
+.process-header p{
+    color:var(--grey);
+    margin-top:15px;
+    line-height:1.8;
+}
+
+.steps{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+    max-width:1200px;
+    margin:auto;
+}
+
+.step{
+    background:white;
+    padding:35px 25px;
+    text-align:center;
+    border-bottom:3px solid var(--gold);
+}
+
+.step-number{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    background:var(--burgundy);
+    color:var(--gold);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 25px;
+    font-family:Georgia,serif;
+    font-size:24px;
+}
+
+.step h3{
+    font-family:Georgia,serif;
+    color:var(--burgundy);
+    font-size:24px;
+    font-weight:normal;
+    margin-bottom:15px;
+}
+
+.step p{
+    color:var(--grey);
+    font-size:14px;
+    line-height:1.9;
+}
+
+/* DESIGN CATEGORIES */
+
+.categories{
+    background:#E9E0D5;
+    padding:85px 5%;
+}
+
+.category-header{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.category-header h2{
+    font-family:Georgia,serif;
+    font-size:40px;
+    font-weight:normal;
+    color:var(--burgundy);
+}
+
+.category-header p{
+    margin-top:15px;
+    color:var(--grey);
+    line-height:1.8;
+}
+
+.category-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+    max-width:1250px;
+    margin:auto;
+}
+
+.category-card{
+    position:relative;
+    overflow:hidden;
+    background:white;
+}
+
+.category-card img{
+    width:100%;
+    height:400px;
+    object-fit:cover;
+    display:block;
+    transition:.5s;
+}
+
+.category-card:hover img{
+    transform:scale(1.05);
+}
+
+.category-info{
+    padding:25px;
+    text-align:center;
+}
+
+.category-info h3{
+    font-family:Georgia,serif;
+    font-size:27px;
+    color:var(--burgundy);
+    font-weight:normal;
+    margin-bottom:12px;
+}
+
+.category-info p{
+    color:var(--grey);
+    line-height:1.8;
+    font-size:14px;
+}
+
+/* DESIGN FORM */
+
+.design-section{
+    padding:90px 5%;
+}
+
+.design-header{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.design-header .label{
+    color:var(--gold);
+    letter-spacing:4px;
+    font-size:12px;
+    margin-bottom:20px;
+}
+
+.design-header h2{
+    font-family:Georgia,serif;
+    font-size:43px;
+    font-weight:normal;
+    color:var(--burgundy);
+}
+
+.design-header p{
+    max-width:750px;
+    margin:20px auto;
+    color:var(--grey);
+    line-height:1.9;
+}
+
+.design-form{
+    max-width:1000px;
+    margin:auto;
+    background:white;
+    padding:45px;
+    box-shadow:0 10px 40px rgba(0,0,0,.05);
+}
+
+.form-heading{
+    font-family:Georgia,serif;
+    font-size:27px;
+    color:var(--burgundy);
+    margin:35px 0 25px;
+    padding-bottom:15px;
+    border-bottom:1px solid #e5d9cc;
+}
+
+.form-heading:first-child{
+    margin-top:0;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.form-group.full{
+    grid-column:1/-1;
+}
+
+.form-group label{
+    font-size:13px;
+    color:var(--black);
+    font-weight:600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+    padding:15px;
+    border:1px solid #d6d0c8;
+    background:var(--ivory);
+    font-family:inherit;
+    font-size:14px;
+    width:100%;
+    outline:none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+    border-color:var(--gold);
+}
+
+.form-group textarea{
+    min-height:140px;
+    resize:vertical;
+    line-height:1.8;
+}
+
+.form-group input[type="file"]{
+    background:white;
+}
+
+.file-note{
+    color:var(--grey);
+    font-size:12px;
+    line-height:1.7;
+}
+
+.checkbox-group{
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+    line-height:1.8;
+    font-size:14px;
+}
+
+.checkbox-group input{
+    margin-top:5px;
+}
+
+.submit-btn{
+    width:100%;
+    padding:18px;
+    background:var(--burgundy);
+    color:white;
+    border:none;
+    font-size:13px;
+    letter-spacing:3px;
+    cursor:pointer;
+    margin-top:30px;
+    transition:.3s;
+}
+
+.submit-btn:hover{
+    background:var(--gold);
+    color:var(--black);
+}
+
+/* DEPOSIT */
+
+.deposit{
+    background:var(--burgundy);
+    color:white;
+    text-align:center;
+    padding:85px 20px;
+}
+
+.deposit .label{
+    color:var(--gold);
+    letter-spacing:5px;
+    font-size:12px;
+    margin-bottom:20px;
+}
+
+.deposit h2{
+    font-family:Georgia,serif;
+    font-size:42px;
+    font-weight:normal;
+    margin-bottom:25px;
+}
+
+.deposit p{
+    max-width:800px;
+    margin:auto;
+    line-height:2;
+    font-size:15px;
+}
+
+.deposit-highlight{
+    color:var(--gold);
+    font-size:25px;
+    font-family:Georgia,serif;
+    margin:30px 0;
+}
+
+/* FITTING CTA */
+
+.fitting{
+    padding:80px 20px;
+    text-align:center;
+    background:#DCE5D7;
+}
+
+.fitting h2{
+    font-family:Georgia,serif;
+    font-size:40px;
+    font-weight:normal;
+    color:var(--burgundy);
+}
+
+.fitting p{
+    max-width:700px;
+    margin:20px auto;
+    line-height:1.9;
+    color:#555;
+}
+
+.fitting .btn{
+    background:var(--burgundy);
+    color:white;
+    margin-top:20px;
+}
+
+/* FOOTER */
+
+.footer{
+    background:var(--black);
+    color:var(--white);
+    padding:65px 7% 20px;
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:40px;
+}
+
+.footer-brand h3{
+    font-family:Georgia,serif;
+    font-size:35px;
+    letter-spacing:5px;
+    color:var(--gold);
+    margin-bottom:10px;
+}
+
+.footer-brand p{
+    line-height:1.9;
+    color:#ccc;
+    font-size:14px;
+}
+
+.footer h4{
+    color:var(--gold);
+    margin-bottom:22px;
+    letter-spacing:2px;
+    font-size:13px;
+}
+
+.footer-links{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.footer-links a{
+    color:#ccc;
+    font-size:14px;
+    transition:.3s;
+}
+
+.footer-links a:hover{
+    color:var(--gold);
+}
+
+.copyright{
+    background:var(--black);
+    color:#aaa;
+    text-align:center;
+    border-top:1px solid #444;
+    padding:20px;
+    font-size:13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .steps{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .category-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .footer{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .hero h2{
+        font-size:50px;
+    }
+}
+
+@media(max-width:600px){
+
+    .brand{
+        font-size:34px;
+        letter-spacing:5px;
+    }
+
+    .hero{
+        min-height:500px;
+    }
+
+    .hero h2{
+        font-size:40px;
+    }
+
+    .hero p{
+        font-size:14px;
+    }
+
+    .intro h2{
+        font-size:32px;
+    }
+
+    .steps{
+        grid-template-columns:1fr;
+    }
+
+    .category-grid{
+        grid-template-columns:1fr;
+    }
+
+    .category-card img{
+        height:350px;
+    }
+
+    .design-form{
+        padding:25px 18px;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .form-group.full{
+        grid-column:auto;
+    }
+
+    .design-header h2{
+        font-size:33px;
+    }
+
+    .deposit h2{
+        font-size:33px;
+    }
+
+    .fitting h2{
+        font-size:32px;
+    }
+
+    .footer{
+        grid-template-columns:1fr;
+        padding:50px 8% 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ANNOUNCEMENT -->
+
+<div class="announcement">
+    ONDITI — YOUR VISION, OUR CRAFT
+</div>
+
+<!-- HEADER -->
+
+<header>
+
+    <img src="images/banner.jpeg"
+         alt="ONDITI Logo"
+         class="logo">
+
+    <h1 class="brand">ONDITI</h1>
+
+    <p class="tagline">THE ART OF FASHION</p>
+
+</header>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <a href="index.html">HOME</a>
+
+    <a href="women.html">WOMEN</a>
+
+    <a href="men.html">MEN</a>
+
+    <a href="collections.html">COLLECTION</a>
+
+    <a href="african.html">AFRICAN COLLECTION</a>
+
+    <a href="appointment.html">BOOK APPOINTMENT</a>
+
+    <a href="My Account.html">MY ACCOUNT</a>
+
+    <a href="cart.html" class="cart-link">
+        MY CART
+    </a>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <p class="hero-label">
+            THE ONDITI BESPOKE EXPERIENCE
+        </p>
+
+        <h2>Made For You.<br>Made To Be Remembered.</h2>
+
+        <p>
+            Some outfits are simply worn.
+            Others tell a story.
+
+            At ONDITI, we bring your fashion vision to life
+            through personalised designs, thoughtful craftsmanship
+            and the art of tailoring.
+
+            Your imagination is our inspiration.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#design" class="btn btn-gold">
+                CREATE YOUR DESIGN
+            </a>
+
+            <a href="#process" class="btn btn-outline">
+                HOW IT WORKS
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- INTRO -->
+
+<section class="intro">
+
+    <p class="intro-label">
+        THE ART OF PERSONAL STYLE
+    </p>
+
+    <h2>Your Style. Your Measurements. Your Vision.</h2>
+
+    <p>
+        Whether you are preparing for a wedding, an elegant evening,
+        a graduation, a celebration, a cultural event or simply
+        creating something extraordinary for yourself,
+        ONDITI makes your design vision a reality.
+    </p>
+
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section class="process" id="process">
+
+    <div class="process-header">
+
+        <h2>The Bespoke Journey</h2>
+
+        <p>
+            From inspiration to the finished garment,
+            your experience begins with an idea.
+        </p>
+
+    </div>
+
+    <div class="steps">
+
+        <div class="step">
+
+            <div class="step-number">01</div>
+
+            <h3>Share Your Vision</h3>
+
+            <p>
+                Tell us what you want to create.
+                You can describe your outfit, choose a category
+                and upload inspiration photographs.
+            </p>
+
+        </div>
+
+        <div class="step">
+
+            <div class="step-number">02</div>
+
+            <h3>Consultation</h3>
+
+            <p>
+                We review your request and discuss the details,
+                materials, measurements, pricing and
+                fitting arrangements.
+            </p>
+
+        </div>
+
+        <div class="step">
+
+            <div class="step-number">03</div>
+
+            <h3>Craftsmanship</h3>
+
+            <p>
+                Once your design is confirmed and the deposit
+                is paid, we begin creating your garment
+                with care and attention to detail.
+            </p>
+
+        </div>
+
+        <div class="step">
+
+            <div class="step-number">04</div>
+
+            <h3>Your Final Piece</h3>
+
+            <p>
+                Your finished outfit is prepared for collection
+                or delivery after the remaining balance
+                is settled.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CATEGORIES -->
+
+<section class="categories">
+
+    <div class="category-header">
+
+        <h2>What Would You Like To Create?</h2>
+
+        <p>
+            Explore the possibilities of bespoke fashion at ONDITI.
+        </p>
+
+    </div>
+
+    <div class="category-grid">
+
+        <div class="category-card">
+
+            <img src="images/women.jpeg"
+                 alt="Custom women's fashion">
+
+            <div class="category-info">
+
+                <h3>Women's Designs</h3>
+
+                <p>
+                    Elegant dresses, gowns, skirts, suits,
+                    coordinated sets, casual wear and
+                    statement couture.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="category-card">
+
+            <img src="images/men.jpeg"
+                 alt="Custom men's fashion">
+
+            <div class="category-info">
+
+                <h3>Men's Designs</h3>
+
+                <p>
+                    Tailored suits, African wear, shirts,
+                    trousers, jackets and sophisticated
+                    coordinated looks.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="category-card">
+
+            <img src="images/african wear.jpeg"
+                 alt="Custom African fashion">
+
+            <div class="category-info">
+
+                <h3>African Designs</h3>
+
+                <p>
+                    Contemporary African fashion,
+                    traditional-inspired garments,
+                    matching sets and statement pieces.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="category-card">
+
+            <img src="images/african.jpeg"
+                 alt="Custom children's fashion">
+
+            <div class="category-info">
+
+                <h3>Children's Designs</h3>
+
+                <p>
+                    Dresses, shirts, shorts, suits,
+                    matching family outfits and
+                    celebration wear.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="category-card">
+
+            <img src="images/bridal.jpeg"
+                 alt="Custom bridal dress">
+
+            <div class="category-info">
+
+                <h3>Bridal & Occasion</h3>
+
+                <p>
+                    Wedding gowns, bridesmaid outfits,
+                    engagement looks, evening gowns
+                    and special occasion designs.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="category-card">
+
+            <img src="images/fashion.jpeg"
+                 alt="Custom designer fashion">
+
+            <div class="category-info">
+
+                <h3>Your Own Idea</h3>
+
+                <p>
+                    Have a unique idea that doesn't fit
+                    into a category? Tell us what
+                    you have in mind.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- DESIGN REQUEST FORM -->
+
+<section class="design-section" id="design">
+
+    <div class="design-header">
+
+        <p class="label">
+            BEGIN YOUR BESPOKE EXPERIENCE
+        </p>
+
+        <h2>Tell Us What You Want Made</h2>
+
+        <p>
+            Complete the design request form below.
+            The more details you provide, the better
+            we can understand your vision.
+            Submitting a request is not yet a confirmed order.
+        </p>
+
+    </div>
+
+    <form class="design-form" id="bespokeForm">
+
+        <!-- CUSTOMER DETAILS -->
+
+        <h3 class="form-heading">
+            Personal Information
+        </h3>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label for="customerName">
+                    Full Name *
+                </label>
+
+                <input type="text"
+                       id="customerName"
+                       name="customerName"
+                       required
+                       placeholder="Enter your full name">
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="phone">
+                    Phone Number *
+                </label>
+
+                <input type="tel"
+                       id="phone"
+                       name="phone"
+                       required
+                       placeholder="+254">
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="email">
+                    Email Address
+                </label>
+
+                <input type="email"
+                       id="email"
+                       name="email"
+                       placeholder="Enter your email">
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="location">
+                    Your Location *
+                </label>
+
+                <input type="text"
+                       id="location"
+                       name="location"
+                       required
+                       placeholder="Town or city">
+
+            </div>
+
+        </div>
+
+        <!-- DESIGN DETAILS -->
+
+        <h3 class="form-heading">
+            Design Details
+        </h3>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label for="category">
+                    Design Category *
+                </label>
+
+                <select id="category"
+                        name="category"
+                        required>
+
+                    <option value="">
+                        Select a category
+                    </option>
+
+                    <option>Women's Wear</option>
+
+                    <option>Men's Wear</option>
+
+                    <option>Children's Wear</option>
+
+                    <option>African Wear</option>
+
+                    <option>Bridal Wear</option>
+
+                    <option>Evening Wear</option>
+                    <option>Formal Wear</option>
+                    <option>Casual Wear</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="occasion">
+                    Occasion
+                </label>
+
+                <select id="occasion"
+                        name="occasion">
+
+                        <option value="">
+                            Select Occasion
+                        </option>
+
+                        <option>Wedding</option>
+                        <option>Graduation</option>
+                        <option>Birthday</option>
+                        <option>Formal Event</option>
+                        <option>Church</option>
+                        <option>Traditional ceremony</option>
+                        <option>Business</option>
+                        <option>casual Wear</option>
+                        <option>Other</option>
+                </select>
+
+            </div>
+            
+            <div class="formal-group">
+
+                <label for="garment">
+                    Garment Type
+                </label>
+
+                <input type="text"
+                       id="garment"
+                       name="garment"
+                       required
+                       placeholder="e.g Maxi dress, suit, skirt">
+
+                       
+            </div>
+
+            <div class="form-group">
+                <label for="quantity">
+                    Number of Outfits
+                </label>
+                <select id="quantity"
+                        name="quantity">
+
+                    <option>1</option>
+                    <option>2</option>
+                    <option>3</option>
+                    <option>4</option>
+                    <option>5</option>
+                    <option>more than 5</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="color">
+                    Preffered Clours
+                </label>
+
+                <input type="text"
+                       id="color"
+                       name="color"
+                       placeholder="e.g Red, Blue, Green">
+
+            </div>
+            <div class="form-group">
+                <label for="fabric">
+                    Preferred Fabric
+                </label>
+
+                <input type="text"
+                       id="fabric"
+                       name="fabric"
+                       placeholder="e.g Ankara, satin, chiffon">
+            </div>
+
+            <div class="form-group">
+
+                <label for="size">
+                    Standard Size (if known)
+                </label>
+
+                <select id="size"
+                        name="size">
+
+                        <option value="Select size"></option>
+                        <option>XS</option>
+                        <option>S</option>
+                        <option>M</option>
+                        <option>L</option>
+                        <option>XL</option>
+                        <option>XXL</option>
+                        <option>XXXL</option>
+                        <option>Custom measurements</option>
+                    </select>
+            </div>
+            <div class="form-group">
+                <label for="deadline">
+                    Desired Completion Date
+                </label>
+
+                <input type="date"
+                       id="deadline"
+                       name="deadline">
+            </div>
+
+            <div class="form-group full">
+                <label for="description">
+                    Describe Your Design *
+                </label>
+
+                <textarea id="description"
+                          name="description"
+                          required placeholder="Describe your outfit, style, neckline, sleeves, length, fitting, details and any other ideas you have...."></textarea>
+            </div>
+
+            <div class="form-group full">
+
+                <label for="reference">
+                    Upload Design Inspiration
+                </label>
+
+                <input type="file"
+                       id="reference"
+                       name="reference"
+                       accept="image/*"
+                       multiple>
+                
+                    
+                    <p class="file-note">
+                        Upload pictures of outfits, sketches, fabric or designs that inspre you. images are selectted from your device.
+                    </p>
+            </div>
+        </div>
+
+        <h3 class="form-heading">
+            Additional Preferences
+        </h3>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="fittingPreference">
+                    Fitting Preferences
+                </label>
+
+                <select id="fittingPreference"
+                        name="fittingPreference">
+                    <option value="Select preference"></option>
+                    <option>Book a fitting at Onditi</option>
+                    <option>Arrange measurements remotley</option>
+                    <option>Discuss later</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="checkbox-group" style="margin-top:30px;">
+
+            <input type="checkbox"
+                   id="consent"
+                   required>
+                
+            <label for="consent">
+                    I understand that submitting this form is a design inquiry and not a confirmed order.
+                    ONDITI THE BRAND will need to confirm pricing, measurements, timeline and deposit arrangements before the outfit is made.
+            </label>
+        </div>
+
+        <button type="submit" class="submit-btn">
+            SUBMIT DESIGN REQUEST
+        </button>
+    </form>
+</section>
+<section class="deposit">
+
+    <p class="label">
+        OUR BESPOKE ORDER POLICY
+    </p>
+    <h2>
+        Craftmanship Begins With Commitment
+    </h2>
+
+    <p>Every bespoke outfit is created according to the customer's design, preferences and requirements.
+        Once the design, price and completion timeline have been aggred upon, the order is confirmed through a deposit payment.
+    </p>
+    <div class="deposit-highlight">
+        50% DEPOSIT TO BEGIN
+    </div>
+
+    <p>A 50% deposit is required after the design and prices have been aggred upon to initiate the garment's creation. The remaining balance is completed, before collection or delivery.
+        Measurements, fitting arrangements, fabric choices and completion timelines will be discussed during the order confirmation process.
+    </p>
+
+</section>
+
+<footer class="footer">
+
+    <div class="footer-brand">
+
+        <h3>ONDITI</h3>
+        <p>THE ART OF FASHION</p>
+        <p style="margin-top:20px;">
+            Elegance beyond espectations. A fashion house where creativity, craftmanship and style meet.
+        </p>
+    </div>
+
+    <div>
+        <h4>EXPLORE</h4>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="women.html">Women</a>
+            <a href="men.html">Men</a>
+            <a href="collections.html">Collection</a>
+            <a href="african.html">African Collection</a>
+        </div>
+    </div>
+    <div>
+        <h4>customer service</h4>
+        <div class="footer-links">
+            <a href="booking.html">Book a Fitting</a>
+            <a href="tracking.html">Track an order</a>
+            <a href="cart.html">My Cart</a>
+        </div>
+    </div>
+
+    <div class="copyright">
+        &copy; 2026 ONDITI. All Rights Reserved.
+    </div>
+</footer>
+
+<script>
+
+    const dateInput = document.getElementById("deadline");
+    const today = new Date();
+    const localToday = new Date(
+        today.getTime() - today.getTimezoneOffset() * 60000
+    ).toISOString().split("T")[0];
+    dateInput.min = localToday;
+
+    document.getElementById("bespokeForm").addEventListener("submit", function(event){
+        event.preventDefault();
+        
+        const request = {
+            id:Date.now(),
+            customerName: document.getElementById("customerName").value,
+            phone: document.getElementById("phone").value,
+            email: document.getElementById("email").value,
+            location: document.getElementById("location").value,
+            category: document.getElementById("category").value,
+            occasion: document.getElementById("occasion").value,
+            garment: document.getElementById("garment").value,
+            quantity: document.getElementById("quantity").value,
+            color: document.getElementById("color").value,
+            fabric: document.getElementById("fabric").value,
+            size: document.getElementById("size").value,
+            deadline: document.getElementById("deadline").value,
+            description: document.getElementById("description").value,
+            referenceFiles:Array.from(document.getElementById("reference").files).map(file=>file.name),
+            fittingPreference: document.getElementById("fittingPreference").value,
+            delivery:document.getElementById("deliver").value,
+            dateSubmitted:new Date().toLocaleString()
+
+        };
+
+        let requests = [];
+        try{
+            request = JSON.parse(
+                localStorage.getItem("onditiBespokeRequests") ) || [];
+
+        }catch(error){
+            requests = [];
+        }
+        requests.push(request);
+        localStorage.setItem(
+            "onditiBespokeRequests",
+            JSON.stringify(requests)
+        );
+
+        alert("Your design request has been submitted successfully. We will contact you soon to discuss the details.");
+        this.reset();
+        
+    });
+</script>
+</body>
+</html>

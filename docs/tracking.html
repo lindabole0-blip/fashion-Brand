@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <title>Track Your Order | ONDITI</title>
+        <style>
+            *{margin:0;padding:0;box-sizing:border-box}
+            :root{--wine:#641b30;--gold:#c5a46d;--black:#171313;--cream:#f8f5f1;--white:#fff;--line:#e8e1dc;--green:#39765a;--blue:#4268a9;--red:#a43a45;--grey:#777;}
+            body{font-family:Arial,sans-serif;background:var(--cream);color:var(--black);}
+            a{text-decoration:none;color:inherit;text-align:center;padding:10px;font-size:10px;letter-spacing:2px;}
+            .top{background:var(--wine);color:white;text-align:center;padding:10px;font-size:15px;letter-spacing:2px;}
+            header{background:white;padding:20px 6%;border-bottom:1px solid var(--line)}
+            .brand{display:flex;flex-direction:column;align-items:center;text-align:center;}
+            .brand img{width:48px;height:48px;object-fit:contain;}
+            .logo{font-size:30px;font-family:Georgia,serif;letter-spacing:7px;color:var(--wine);}
+            .logo-sub{font-size:10px;letter-spacing:4px;color:#c5a46d}
+            nav{display:flex;justify-content:center;flex-wrap:wrap;gap:23px;margin-top:18px;}
+            nav a{font-size:11px;letter-spacing:1px;text-transform:uppercase;transition:.3s;color:#641b30}
+            nav a:hover{color:var(--gold)}
+            .hero{min-height:350px;background:linear-gradient(90deg,rgba(25,8,15,.88),rgba(25,8,15,.48)),url("images/tracking.jpeg") center/cover no-repeat;background-color:var(--wine);display:flex;align-items:center;justify-content:center;text-align:center;padding:65px 20px;color:white;}
+            .hero-content{max-width:700px}
+            .eyebrow{color:var(--gold);font-size:10px;letter-spacing:4px;text-transform:uppercase;}
+            .hero h1{font-family:Georgia,serif;font-size:54px;font-weight:normal;margin:17px 0;}
+            .hero p{font-size:14px;line-height:1.9;color:#eee4e7;}
+            .gold-line{width:65px;height:2px;background:var(--gold);margin:22px auto;}
+            .search-wrapper{max-width:850px;margin:-42px auto 65px;padding:0 22px;position:relative;z-index:2;}
+            .search-card{background:white;padding:35px;box-shadow:0 15px 45px #32111b14;border:1px solid var(--line);}
+            .search-card h2{font-family:Georgia,serif;font-size:27px;font-weight:normal;color:var(--wine);margin-bottom:9px;}
+            .search-card>p{color:var(--grey);font-size:13px;line-height:1.7;margin-bottom:24px;}
+            .search-grid{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;}
+            .form-group label{display:block;color:var(--wine);font-weight:bold;margin-bottom:9px;}
+            .form-group input{width:100%;padding:15px;border:1px solid var(--line);outline:none;font-size:13px;background:#fff;}
+            .form-group input:focus{border-color:var(--gold);}
+            .track-btn{border:0;background:var(--wine);color:white;padding:16px 23px;font-size:10px;letter-spacing:1.5px;cursor:pointer;transition:.3s;white-space:nowrap;}
+            .track-btn:hover{background:var(--black);transform:translateY(-2px);}
+            .search-hint{font-size:11px;color:var(--grey);margin-top:15px;line-height:1.6;}
+            .error-message{display:none;padding:14px;background:#fff0f0;color:#9a3333;font-size:12px;margin-top:18px;border-left:3px solid var(--red)}
+            .tracking-result{display:none;max-width:1100px;margin:0 auto 80px;padding:0 25px;animation:fadeup .7s ease;}
+            @keyframes fadeup{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translate(0)}}
+            .result-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;margin-bottom:25px;}
+            .result-heading h2{font-family:Georgia,serif;font-weight:normal;font-size:30px;color:var(--wine)}
+            .order-reference{font-size:12px;color:var(--grey);margin-top:8px;}
+            .status-pill{display:inline-flex;align-items:center;gap:8px;padding:11px 17px;background:#f1eee8;color:var(--wine);font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:bold;}
+            .status-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:pulse 1.8s infinite;}
+            @keyframes pulse{0%, 100%{box-shadow:0 0 0 0 #c5a46d70}50%{box-shadow:0 0 0 7px #c5a46d00}}
+            .status-pill.delivered{background:#e9f4ed;color:var(--green)}
+            .status-pill.delivered .status-dot{background:var(--green);animation:none;}
+            .status-pill.cancelled{background:#fff0f0;color:var(--red)}
+            .status-pill.cancelled .status-dot{background:var(--red);animation:none;}
+            .status-banner{background:white;border:1px solid var(--line);padding:28px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;margin-bottom:25px;}
+            .status-banner h3{font-family:Georgia,serif;font-size:25px;font-weight:normal;color:var(--wine);margin-bottom:9px;}
+            .status-banner p{color:var(--grey);font-size:13px;line-height:1.7;}
+            .delivery-icon{width:70px;height:70px;border-radius:50%;background:var(--cream);display:grid;place-items:center;font-size:30px;color:var(--wine);animation:float 3s ease-in-out infinite;}
+            @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+            .tracking-card{background:white;border:1px solid var(--line);padding:35px;margin-bottom:25px}
+            .card-title{font-family:Georgia,serif;font-size:24px;font-weight:normal;color:var(--wine);margin-bottom:8px;}
+            .card-subtitle{font-size:12px;color:var(--grey);line-height:1.7;}
+            .timeline{position:relative;margin-top:35px;padding-left:8px;}
+            .timeline-item{display:grid;grid-template-columns:48px 1fr;gap:17px;min-height:92px;position:relative;}
+            .timeline-item:not(:last-child)::after{content:"";position:absolute;left:17px;top:37px;height:55px;width:2px;background:var(--line);}
+            .timeline-icon{width:36px;height:36px;border-radius:50%;background:#f2efeb;display:grid;place-items:center;font-size:15px;color:#aaa;position:relative;z-index:1;}
+            .timeline-item.completed .timeline-icon{background:var(--green);color:white;}
+            .timeline-item.current .timeline-icon{background:var(--wine);color:white;box-shadow:0 0 0 6px #641b3012;animation:pulseWine 2s infinite;}
+            @keyframes pulseWine{0%, 100%{box-shadow:0 0 0 5px #641b3010}50%{box-shadow:0 0 0 10px #641b3000}}
+            .timeline-content h4{font-size:13px;color:#aaa;margin:5px 0 7px;}
+            .timeline-item.completed .timeline-content h4,.timeline-item.current .timeline-content h4{color:var(--black);}
+            .timeline-content p{font-size:11px;color:var(--grey);line-height:1.7;}
+            .timeline-time{display:block;font-size:10px;color:var(--gold);margin-top:5px;}
+            .details-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-bottom:25px;}
+            .detail-card{background:white;border:1px solid var(--line);padding:27px;}
+            .detail-card h3{font-family:Georgia,serif;font-size:22px;font-weight:normal;color:var(--wine);margin-bottom:20px;}
+            .detail-row{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid #f1ece8;font-size:11px;}
+            .detail-row:last-child{border-bottom:0;}
+            .detail-row span:first-child{color:var(--grey)}
+            .detail-row span:last-child{text-align:right;color:var(--black);font-weight:bold;overflow-wrap:anywhere;}
+            .address-block{font-size:12px;line-height:1.9;color:var(--grey)}
+            .products-card{background:white;border:1px solid var(--line);padding:30px;margin-bottom:25px;}
+            .product-row{display:grid;grid-template-columns:75px 1fr auto;gap:15px;align-items:center;padding:17px 0;border-bottom:1px solid #f0ebe7;}
+            .product-row:last-child{border-bottom:0}
+            .product-row img{width:75px;height:85px;object-fit:cover;background:var(--cream)}
+            .product-row h4{font-size:13px;margin-bottom:7px}
+            .product-row p{font-size:11px;color:var(--grey);line-height:1.7;}
+            .product-row strong{font-size:12px;white-space:nowrap;}
+            .order-total{border-top:1px solid var(--line);padding-top:17px;margin-top:15px;display:flex;justify-content:space-between;font-weight:bold;color:var(--wine);}
+            .delivery-note{background:#f1eee8;border-left:3px solid var(--gold);padding:20px;font-size:12px;line-height:1.8;color:#655a50;margin-bottom:25px}
+            .delivery-note strong{color:var(--wine)}
+            .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px;}
+            .action-btn{padding:14px 22px;font-size:10px;letter-spacing:1px;background:var(--wine);color:white;border:1px solid var(--wine);cursor:pointer;}
+            .action-btn.secondary{background:transparent;color:var(--wine);}
+            .action-btn:hover{opacity:.8}
+            .empty-state{display:none;max-width:650px;margin:0 auto 75px;background:white;padding:45px 25px;text-align:center;border:1px solid var(--line)}
+            .empty-state .symbol{font-size:42px;color:var(--gold);margin-bottom:18px;}
+            .empty-state h2{font-family:Georgia,serif;font-size:29px;font-weight:normal;color:var(--wine);margin-bottom:12px}
+            .empty-state p{color:var(--grey);font-size:13px;line-height:1.8;}
+            .empty-state a{display:inline-block;margin-top:22px;background:var(--wine);color:white;padding:14px 22px;font-size:10px;letter-spacing:1px;}
+            .help-section{background:#eee6df;padding:65px 7%;text-align:center;}
+            .help-section h2{font-family:Georgia,serif;font-size:34px;font-weight:normal;color:var(--wine);margin:13px 0;}
+            .help-section p{max-width:620px;margin:0 auto 23px;font-size:13px;line-height:1.8;color:var(--grey)}
+            .help-section a{display:inline-block;padding:13px 25px;background:var(--wine);color:white;font-size:10px;letter-spacing:1px;}
+            footer{background:#171313;color:#ccc;padding:45px 7% 20px;}
+            .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:30px;}
+            .footer-grid h3{color:white;margin-bottom:15px;letter-spacing:2px;font-family:Georgia,serif;}
+            .footer-grid p,.footer-grid a{display:block;font-size:12px;line-height:2;color:#bbb;}
+            .footer-grid a:hover{color:var(--gold)}
+            .footer-bottom{border-top:1px solid #ffffff25;margin-top:30px;padding-top:30px;text-align:center;font-size:11px;color:#aaa;}
+            .footer-bottom span{color:var(--gold)}
+            @media(max-width:850px){.search-grid{grid-template-columns:1fr 1fr}.search-grid.track-btn{grid-column:1/-1}.details-grid{grid-template-columns:1fr;}.footer-grid{grid-template-columns:1fr 1fr;}}
+            @media(max-width:550px){.hero h1{font-size:39px}.hero{min-height:300px}.search-card{padding:25px 18px}.search-grid{grid-template-columns:1fr;}.search-grid .track-btn{grid-column:auto}.result-heading h2{font-size:25px}.status-banner{grid-template-columns:1fr;}.delivery-icon{display:none}.tracking-card,.detail-card,.products-card{padding:23px 17px}.product-row{grid-template-columns:60px 1fr;}.product-row img{width:60px;height:75px}.product-row strong{grid-column:2}nav{gap:12px}.footer-grid{grid-template-columns:1fr;}}
+        </style>
+    </head>
+    <body>
+        <div class="top">ONDITI | AN EXPERIENCE OF ELEGANCE</div>
+
+        <header>
+            <div class="brand">
+                <img src="images/banner.jpeg" alt="ONDITI Logo">
+                <div class="logo">ONDITI</div>
+                <div class="logo-sub">FASHION HOUSE</div>
+            </div>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="women.html">Women's Fashion</a>
+                <a href="men.html">Men's Fashion</a>
+                <a href="collections.html">Collection</a>
+                <a href="african.html">African Wear</a>
+                <a href="bespoke.html">Bespoke</a>
+                <a href="My Account.html">My Account</a>
+            </nav>
+
+        </header>
+        <section class="hero">
+            <div class="hero-content">
+                <div class="eyebrow">Your ONDITI order journey</div>
+                <h1>Where Is Your Order?</h1>
+                <div class="gold-line"></div>
+                <p>Every ONDITI creation deserves a special journey. Follow your order from our Fashion House to your doorstep.</p>
+            </div>
+        </section>
+        <section class="search-wrapper">
+            <div class="search-card">
+                <h2>Track Your Order</h2>
+                <p>Enter your order reference and the email address used when placing the order to view its latest available details.</p>
+                <form id="trackingForm">
+                    <div class="search-grid">
+                        <div class="form-group">
+                        <label for="orderNumber">ORDER REFERENCE</label>
+                        <input type="text" id="orderNumber" placeholder="Example: ON-123456789" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="trackingEmail">EMAIL ADDRESS</label>
+                            <input type="email" id="trackingEmail" placeholder="Enter your order email" required>
+                        </div>
+
+                        <button class="track-btn" type="submit">TRACK ORDER</button>
+                    </div>
+                </form>
+
+                <p class="search-hint">
+                    Your order reference is provided after checkout. Please use the same email address you entered when ordering.
+                </p>
+                <div class="error-message" id="errorMessage"></div>
+            </div>
+        </section>
+
+        <section class="tracking-result" id="trackingResult">
+            <div class="result-heading">
+                <div>
+                    <h2>Your Order Journey</h2>
+                    <p class="order-reference">
+                        Order reference: <strong id="displayOrderId"></strong>
+                    </p>
+                </div>
+                <div class="status-pill" id="statusPill">
+                    <span class="status-dot"></span>
+                    <span id="statusText">Processing</span>
+                </div>
+            </div>
+            <div class="status-banner">
+                <div>
+                    <h3 id="statusHeading">Your order is being prepared.</h3>
+                    <p id="statusDescription">We are getting your ONDITI order ready.</p>
+                </div>
+                <div class="delivery-icon" id="deliveryIcon">♦</div>
+            </div>
+            <div class="tracking-card">
+                <h3 class="card-title">Delivery Progress</h3>
+                <p class="card-subtitle">
+                    Follow the progress of your order through each stage.
+                </p>
+
+                <div class="timeline" id="timeline"></div>
+            </div>
+            <div class="details-grid">
+                <div class="detail-card">
+                    <h3>Delivery Information</h3>
+                    <div class="detail-row">
+                        <span>Recipient</span>
+                        <span id="recipientName">─</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Phone Number</span>
+                        <span id="recipientPhone">─</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Delivery Method</span>
+                        <span id="deliveryMethod">─</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Courier</span>
+                        <span id="courierName">Not assigned</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Tracking Order</span>
+                        <span id="courierTracking">Not available</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Expected Delivery</span>
+                        <span id="expectedDelivery">To be confirmed</span>
+                    </div>
+                </div>
+                <div class="detail-card">
+                    <h3>Delivery Address</h3>
+                    <div class="address-block" id="deliveryAddress">
+                        Delivery address will appear here.
+                    </div>
+                    <br>
+                    <h3 style="font-size:19px;margin-bottom:12px">Order Information</h3>
+                    <div class="detail-row">
+                        <span>Order Date</span>
+                        <span id="orderDate">─</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Payment Method</span>
+                        <span id="paymentMethod">─</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>Payment Status</span>
+                        <span id="paymentStatus">─</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="products-card">
+                <h3 class="card-title">Your Purchased Items</h3>
+                <p class="card-subtitle">
+                    A summary of the items included in this order.
+                </p>
+                <div id="productList"></div>
+                <div class="order-total">
+                    <span>Order Total</span>
+                    <span id="orderTotal">Ksh 0</span>
+                </div>
+            </div>
+            <div class="delivery-note" id="trackingNotice">
+                <strong>ONDITI Delivery Care</strong><br>
+                Your order information is displayed using the latest available order record.
+            </div>
+            <div class="actions">
+                <button class="action-btn" onclick="window.print()">PRINT ORDER DETAILS</button>
+                <button class="action-btn secondary" onclick="newSearch()">TRACK ANOTHER ORDER</button>
+            </div>
+        </section>
+        <section class="empty-state" id="notFound">
+            <div class="symbol">🔎</div>
+            <h2>We Couldn't Find That Order</h2>
+            <p>Please check your order reference and email address. Make sure they match the details used when placing your order.</p>
+            <a href="javascript:void(0)" onclick="newSearch()">TRY AGAIN</a>
+        </section>
+        <section class="help-section">
+            <div class="eyebrow">We're here to help</div>
+            <p>Questions about your order, delivery or a recent purchase? Our customer care team is ready to assist you.</p>
+            <a href="contact.html">CONTACT ONDITI</a>
+        </section>
+        <footer>
+            <div class="footer-grid">
+                <div>
+                    <h3>ONDITI</h3>
+                    <p>A fashion house devoted elegance, individuality, craftsmanship and timeless style.</p>
+                </div>
+                <div>
+                    <h3>EXPLORE</h3>
+                <a href="index.html">Home</a>
+                <a href="women.html">Women's Fashion</a>
+                <a href="men.html">Men's Fashion</a>
+                <a href="african.html">African Wear</a>
+                <a href="bespoke.html">Bespoke Tailoring</a>
+                </div>
+                <div>
+                <h3>Customer Service</h3>
+                <a href="contact.html">Contact Us</a>
+                <a href="appointment.html">Appoiintment</a>
+                <a href="cart.html">Shopping Cart</a>
+                </div>
+                <div>
+                <h3>My Account</h3>
+                <a href="My Account.html">My Account</a>
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 <span>ONDITI</span> Fashion House. All Rights Reserved.
+            </div>
+        </footer>
+
+        <script>
+            const TRACKING_STEPS = [
+                {
+                    key: "placed",
+                    title: "Order Placed",
+                    description: "Your order has been received by ONDITI.",
+                    icon: "✔️"
+                },
+                {
+                    key: "confirmed",
+                    title: "Order Confirmed",
+                    description: "Your order has been reviewed and confrimed.",
+                    icon: "✔️"
+                },
+                {
+                    key: "processing",
+                    title: "Preparing Your Order",
+                    description: "Your selected items are being prepared.",
+                    icon: "♦"
+                },
+                {
+                    key: "shipped",
+                    title: "Dispatched",
+                    description: "Your order has left the dispatch location",
+                    icon: "💨"
+                },
+                {
+                    key: "out",
+                    title: "Out for Delivery",
+                    description: "Your order is on its way to your delivery address.",
+                    icon: "✨"
+                },
+                {
+                    key: "delivered",
+                    title: "Delivered",
+                    description: "Your order has been delivered and signed for succesfully.",
+                    icon: "✔️"
+                }
+            ];
+            function money(amount) {
+                return "Ksh " + Number(amount || 0).toLocaleString("en-KE");
+            }
+            function safe(value) {
+                return String(value ?? "").replace(/[&<>"']/g, character =>
+                    ({
+                        "&": "&amp;",
+                        "<": "&lt;",
+                        ">": "&gt;",
+                        '"': "&quot;",
+                        "'": "&#39;"
+                    })[character]);
+            }
+            function formatDate(value){
+                if (!value) return "Not available";
+                const date=new Date(value);
+                if (isNaN(date.getTime())) return String(value);
+
+                return date.toLocaleDateString("en-KE",{
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric"
+                });
+            }
+            function getAllOrders() {
+                let orders = [];
+                try{
+                    const saved = JSON.parse(
+                        localStorage.getItem("onditiOrders") || "[]"
+                    );
+                    if (Array.isArray(saved)) {
+                        orders = orders.concat(saved);
+                    }
+                }catch (error) {
+                    console.error("Could not read ONDITI orders:", error);
+                }
+
+                try{
+                    const users=JSON.parse(
+                        localStorage.getItem("onditiUsers") || "[]"
+                    );
+                    users.forEach(user => {
+                        if (Array.isArray(user.orders)){
+                            orders=orders.concat(user.orders);
+                        }
+                    });
+                }catch(error){
+                    console.error("Could not read customer orders:", error);
+                }
+                const unique = new Map();
+                orders.forEach(order => {
+                    const id = String(order.orderId || order.id || "");
+                    if(id){
+                        unique.set(id, order);
+                    }
+                });
+                return Array.from(unique.values());
+            }
+            function normaliseStatus(status){
+                const value = String(status || "")
+                .toLowerCase()
+                .replace(/[_-]/g, "")
+                .trim();
+
+                if (value.includes("cancel")) return "cancelled";
+                if (value.includes("deliver")) return "delivered";
+                if (value.includes("out for")) return "out";
+                if (value.includes("dispatch") || value.includes("ship")) return "shipped";
+                if (value.includes("prepar") || value.includes("process")) return "processing";
+                if (value.includes("pending") || value.includes("awaiting")) return "placed";
+                if (value.includes("confirm")) return "confirmed";
+                return "placed";
+            }
+            function getProgress(status){
+                const progress={
+                    placed: 0,
+                    confirmed: 1,
+                    processing: 2,
+                    shipped: 3,
+                    out: 4,
+                    delivered: 5
+                };
+                return progress[status] ?? 0;
+            }
+            function getStatusDescription(status){
+                const descriptions = {
+                    placed: {
+                        title: "We've received your order!",
+                        message: "Your order is safely recorded. ONDITI will review and confirmed it before preparation.",
+                        icon: "♦"
+                    },
+                    confirmed: {
+                        title: "Your order is confirmed!",
+                        message: "Your order has been confirmed and is moving to the prepation stage.",
+                        icon: "✔️"
+                    },
+                    processing: {
+                        title: "Something beautiful is being prepared.",
+                        message: "Your order is being prepared. We will update your tracking information as it progresses.",
+                        icon: "✂"
+                    },
+                    shipped:{
+                        title: "Your order is on its way!",
+                        message: "Your order has been dispatched. Check the courier details below when available.",
+                        icon: "💨"
+                    },
+                    out: {
+                        title: "Your ONDITI order is almost there!",
+                        message: "Your order is out for delivery. Please keep your phone available.",
+                        icon: "⌖"
+                    },
+                    delivered: {
+                        title: "Your order has arrived!",
+                        message: "Your ONDITI order has been marked as delivered. We hope you love your purchase.",
+                        icon: "💝💖"
+                    },
+                    cancelled: {
+                        title: "This order has been cancelled.",
+                        message: "This order is marked as cancelled. Please contact ONDITI if you need any assistance.",
+                        icon: "!😥"
+                    }
+                };
+                return descriptions[status] || descriptions.placed;
+            }
+            function renderTimeline(order, status){
+                const timeline = document.getElementById("timeline");
+                if (status === "cancelled"){
+                    timeline.innerHTML = `
+                    <div class="timeline-item completed">
+                        <div class="timeline-icon">✔️</div>
+                        <div class="timeline-content">
+                            <h4>Order Placed</h4>
+                            <p>Your order was received</p>
+                            <span class="timeline-time">${safe(formatDate(order.createdAt || order.date))}</span>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item current">
+                        <div class="timeline-icon">!😥</div>
+                        <div class="timeline-content">
+                            <h4>Order Cancelled</h4>
+                            <p>This order is no longer being processed.</p>
+                            <span class="timeline-time">${safe(formatDate(order.cancelledAt || ""))}</span>
+                        </div>
+                    </div>
+                    `;
+                    return;
+                }
+                const progress=getProgress(status);
+                timeline.innerHTML = TRACKING_STEPS.map((step, index) => {
+                    let className = "";
+                    
+                    if (index<progress) className = "completed";
+                    if (index===progress) className = "current";
+                    if (status==="delivered") className = "completed";
+
+                    let description = step.description;
+
+                    if (index===progress) {
+                        description = "Current stage: " + step.description;
+                    }
+                    return `
+                    <div class="timeline-item ${className}">
+                        <div class="timeline-icon">
+                            ${index < progress || status === "delivered" ? "✔️" : step.icon}
+                        </div>
+
+                        <div class="timeline-content">
+                            <h4>${safe(step.title)}</h4>
+                            <p>${safe(description)}</p>
+                            ${index === 0 ?`<span class="timeline-time">${
+                                safe(formatDate(order.createdAt || order.date))}</span>`
+                            :""}
+                        </div>
+                    </div>
+                    `;
+                }).join("");
+            
+            }
+            function renderProducts(order){
+                const container=document.getElementById("productList");
+                let items=Array.isArray(order.items) ? order.items : [];
+
+                if (!items.length) {
+                    container.innerHTML=`
+                    <p style="font-size:12px;color:#777;margin-top:20px">
+                        Detailed product information is not available for order.
+                    </p>
+                    `;
+                }
+                container.innerHTML=items.map(item=>{
+                    const quantity = Number(item.quantity || 1);
+                    const price = Number(String(item.price || 0).replace(/[^0-9.]/g, "")
+                );
+                return`
+                <div class="product-row">
+                    <img src="${safe(item.image || "images/banner.jpeg")}"
+                    alt="${safe(item.name || "ONDITI product")}"
+                    onerror="this.src='images/banner.jpeg'">
+                    <div>
+                        <h4>${safe(item.name || "Fashion Item")}</h4>
+                        <p>Size: ${safe(item.size || "Not specified")}</p>
+                        <p>Quantity: ${quantity}</p>
+                    </div>
+                    <strong>${money(price * quantity)}</strong>
+                </div>
+                `;
+                }).join("");
+            }
+            function renderOrder(order){
+                const status = normaliseStatus(order.status);
+                const details = getStatusDescription(status);
+
+                document.getElementById("trackingResult").style.display = "block";
+                document.getElementById("notFound").style.display = "none";
+                document.getElementById("displayOrderId").textContent = order.orderId || order.id || "Not available";
+                const pill = document.getElementById("statusPill"); pill.className = "status-pill";
+
+                if (status === "delivered") pill.classList.add("delivered");
+                if (status === "cancelled") pill.classList.add("cancelled");
+
+                document.getElementById("statusText").textContent = order.status || "Pending Confirmation";
+                document.getElementById("statusHeading").textContent = details.title;
+                document.getElementById("statusDescription").textContent = details.message;
+                document.getElementById("deliveryIcon").textContent = details.icon;
+
+                renderTimeline(order, status);
+                renderProducts(order);
+
+                const customer = order.customer || {};
+                const address = order.address || {};
+
+                const recipient = [customer.firstName, customer.lastName].filter(Boolean).join(" ") || order.customerName || 
+                "Not available";
+
+                document.getElementById("recipientName").textContent = recipient;
+                document.getElementById("recipientPhone").textContent = customer.phone || order.phone || "Not available";
+                document.getElementById("deliveryMethod").textContent =
+                 order.deliveryMethod === "pickup" ? "store Pickup":
+                 order.deliveryMethod === "delivery" ? "Home Delivery":
+                 order.deliveryMethod || "Not specified";
+
+                document.getElementById("courierName").textContent = order.courier || order.courierName || "Not yet assigned";
+                document.getElementById("courierTracking").textContent = order.trackingNumber || "Not yet available";
+
+                document.getElementById("expectedDelivery").textContent = formatDate(order.expectedDelivery || order.estimatedDelivery);
+                
+                const addressParts = [
+                    address.street,
+                    address.area,
+                    address.town,
+                    address.county,
+                    address.landmark ? "Landmark: " + address.landmark : ""
+                ].filter(Boolean);
+
+                document.getElementById("deliveryAddress").textContent = order.deliveryMethod === "pickup"
+                ? "store pickup selected. Collection details will be confirmed by ONDITI."
+                : addressParts.length
+                ? addressParts.join(",")
+                : "Delivery address not available.";
+
+                document.getElementById("orderDate").textContent = formatDate(order.createdAt || order.date);
+                document.getElementById("paymentMethod").textContent = order.paymentMethod || "Not specified";
+                document.getElementById("paymentStatus").textContent = order.paymentStatus || "Not available";
+
+                const total = Number(order.total || 0);
+
+                document.getElementById("orderTotal").textContent = money(total);
+
+                const notice = document.getElementById("trackingNotice");
+                if (status === "delivered"){
+                    notice.innerHTML = 
+                    "<strong>Thank you for shopping with ONDITI!</strong><br>Your order has been marked as delivered. We hope your purchase brings you joy.";
+                }else if (!order.trackingNumber){
+                    notice.innerHTML = "<strong>Tracking information pending</strong><br>A courier tracking number will appear here once one is assigned. Your current order status is based on the information recorded by ONDITI.";
+                }else{
+                    notice.innerHTML = 
+                    "<strong>Delivery update</strong><br>Your courier information is available above. Check back for the latest recorded progress.";
+                }
+            }
+            function showError(message){
+                const error = document.getElementById("errorMessage");
+                error.textContent = message;
+                error.style.display = "block";
+            }
+            document.getElementById("trackingForm").addEventListener("submit", function(event){
+                event.preventDefault();
+
+                const orderNumber = document.getElementById("orderNumber").value.trim().toLowerCase();
+                const email = document.getElementById("trackingEmail").value.trim().toLowerCase();
+
+                document.getElementById("errorMessage").style.display = "none";
+                document.getElementById("trackingResult").style.display = "none";
+                document.getElementById("notFound").style.display = "none";
+
+                const orders = getAllOrders();
+                const order = orders.find(item => {
+                    const id = String(item.orderId || item.id || "").toLowerCase();
+                    const orderEmail = String(item.customer?.email || item.email || "").toLowerCase();
+
+                    return id === orderNumber && orderEmail === email;
+                });
+                if (!order){
+                    document.getElementById("notFound").style.display = "block";
+
+                    showError("We could not find an order matching those details. Please check your reference and enail address.");
+
+                    document.getElementById("notFound").scrollIntoView({
+                        behavior: "smooth",
+                        block: "center"
+                    });
+                    return;
+                }
+                renderOrder(order);
+                document.getElementById("trackingResult").scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            });
+            function newSearch(){
+                document.getElementById("trackingResult").style.display = "none";
+                document.getElementById("notFound").style.display = "none";
+                document.getElementById("errorMessage").style.display= "none";
+                document.getElementById("orderNumber").value = "";
+                document.getElementById("trackingEmail").value = "";
+                document.querySelector(".search-wrapper").scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+            }
+
+        </script>
+    </body>
+</html>

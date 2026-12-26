@@ -1,0 +1,504 @@
+<!DOCTYPE html>  
+<html lang="en">  
+    <head>  
+        <meta charset="UTF-8">  
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+        <title>Checkout | ONDITI Fashion House</title>  
+        <style>  
+            *{margin:0;padding:0;box-sizing:border-box}  
+            :root{--royal:#213579;--navy:#061236;--green:#245b45;--berry:#9d2347;--white:#fff;--light:#f4f6fb;--grey:#72798a;--border:#e1e5ee;}  
+            body{font-family:Arial, sans-serif;background:var(--light);color:var(--navy);}  
+            a{text-decoration:none;color:inherit}  
+            .top{background:var(--navy);color:white;text-align:center;padding:10px;font-size:11px;letter-spacing:2px;}  
+            header{background:white;padding:20px 6%;border-bottom:1px solid var(--border);}  
+            .brand{text-align:center}  
+            .brand img{width:48px;height:48px;object-fit:contain;}  
+            .logo{font-family:Georgia,serif;font-size:30px;letter-spacing:7px;color:var(--navy);}  
+            .logo-sub{font-size:10px;letter-spacing:4px;color:var(--berry);}  
+            nav{display:flex;justify-content:center;flex-wrap:wrap;gap:25px;margin-top:18px;}  
+            nav a{font-size:11px;letter-spacing:1px;text-transform:uppercase;}  
+            nav a:hover{color:var(--royal)}  
+            .page-heading{text-align:center;padding:42px 20px 30px;}  
+            .eyebrow{color:var(--berry);letter-spacing:3px;font-size:11px;text-transform:uppercase;}  
+            .page-heading h1{font-family:Georgia,serif;font-weight:normal;font-size:42px;margin:12px 0;}  
+            .page-heading p{color:var(--grey);font-size:14px}  
+            .checkout-container{max-width:1200px;margin:0 auto 70px;padding:0 5%;display:grid;grid-template-columns:1.4fr .9fr;gap:30px;align-items:start;}  
+            .checkout-section,.summary{background:white;padding:30px;border:1px solid var(--border);}  
+            .section-title{font-family:Georgia,serif;font-size:23px;font-weight:normal;margin-bottom:22px;color:var(--navy);}  
+            .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}  
+            .form-group{margin-bottom:18px}  
+            .form-group.full{grid-column:1/-1}  
+            label{display:block;font-size:12px;font-weight:bold;margin-bottom:8px;color:var(--navy);}  
+            input,select,textarea{width:100%;padding:14px;border:1px solid var(--border);border-radius:4px;font-size:14px;font-family:Arial,sans-serif;outline:none;background:white;}  
+            input:focus,select:focus,textarea:focus{border-color:var(--royal);box-shadow:0 0 0 2px #3155c81a;}  
+            textarea{resize:vertical;min-height:90px}  
+            .delivery-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px;}  
+            .choice{border:1px solid var(--border);padding:17px;border-radius:5px;cursor:pointer;display:flex;gap:10px;align-items:flex-start;}  
+            .choice:has(input:checked){border-color:var(--royal);background:#f1f4ff;}  
+            .choice input{width:auto;margin-top:30px}  
+            .choice strong{display:block;font-size:13px;margin-bottom:5px}  
+            .choice small{color:var(--grey);font-size:11px;line-height:1.5}  
+            .payment-note{background:#f1f4ff;border-left:3px solid var(--royal);padding:13px;font-size:12px;color:var(--navy);line-height:1.6;margin-top:12px;}  
+            .summary{position:sticky;top:20px}  
+            .summary h2{font-family:Georgia,serif;font-size:25px;font-weight:normal;margin-bottom:22px;}  
+            .cart-item{display:grid;grid-template-columns:75px 1fr auto;gap:13px;padding:15px 0;border-bottom:1px solid var(--border); align-items:center;}  
+            .cart-item img{width:75px;height:90px;object-fit:cover;background:var(--light);border-radius:3px;}  
+            .item-name{font-size:13px;font-weight:bold;margin-bottom:6px}  
+            .item-details{font-size:11px;color:var(--grey);line-height:1.7}  
+            .item-price{font-size:12px;font-weight:bold;white-space:nowrap}  
+            .totals{margin-top:22px}  
+            .total-row{display:flex;justify-content:space-between;margin:13px 0;font-size:13px;color:var(--grey)}  
+            .total-row.grand{border-top:1px solid var(--border);padding-top:18px;margin-top:18px;color:var(--navy);font-size:17px;font-weight:bold;}  
+            .free-delivery{color:var(--green);font-weight:bold}  
+            .place-order{width:100%;border:0;background:var(--berry);color:white;padding:17px;margin-top:22px;font-size:12px;letter-spacing:2px;cursor:pointer;border-radius:3px;transition:.3s}  
+            .place-order:hover{background:var(--navy)}  
+            .place-order:disabled{opacity:.5;cursor:not-allowed}  
+            .secure-note{text-align:center;font-size:11px;color:var(--grey);margin-top:14px;line-height:1.6;}  
+            .empty-cart{background:white;max-width:600px;margin:0 auto 70px;padding:50px 25px;text-align:center;border-radius:8px;}  
+            .empty-cart h2{font-family:Georgia,serif;font-weight:normal;margin:12px;}  
+            .empty-cart p{color:var(--grey);font-size:14px;margin-bottom:22px;}
+            .empty-cart { display: none; }  
+            .action-link{display:inline-block;background:var(--royal);color:white;padding:14px 25px;font-size:11px;letter-spacing:1px;}  
+            .success{display:none;max-width:700px;margin:0 auto 70px;padding:45px 25px;background:white;text-align:center;border-radius:8px;}  
+            .success .checkmark{width:65px;height:65px;border-radius:50%;background:#e8f4ed;color:var(--green);place-items:center;display:grid;font-size:30px;margin:0 auto 20px;}  
+            .success h2{font-size:32px;margin-bottom:12px;}  
+            .success p{color:var(--grey);font-size:14px;line-height:1.8}  
+            .success strong{color:var(--navy)}  
+            .success a{display:inline-block;margin-top:22px;background:var(--navy);color:white;padding:14px 25px;font-size:11px;letter-spacing:1px}  
+            footer{background:var(--navy);color:#dce2f0;padding:45px 7% 20px;}  
+            .footer-grid{display:grid;grid-template-columns:repeat(4fr 1fr);gap:30px;}  
+            .footer-grid h3{color:white;font-family:Georgia,serif;margin-bottom:15px;letter-spacing:2px}  
+            .footer-grid p,.footer-grid a{display:block;color:#c3cada;font-size:12px;line-height:2;}  
+            .footer-grid a:hover{color:white}  
+            .footer-bottom{border-top:1px solid #ffffff25;margin-top:30px;padding-top:20px;text-align:center;font-size:11px;color:#aeb8ce;}  
+            @media(max-width:850px){.checkout-container{grid-template-columns:1fr;}.summary{position:static}.footer-grid{grid-template-columns:1fr 1fr;}}  
+            @media(max-width:550px){.page-heading h1{font-size:34px}.checkout-section,.summary{padding:22px 17px}.form-grid{grid-template-columns:1fr;}.form-group.full{grid-column:auto;}.delivery-options{grid-template-columns:1fr;}nav{gap:13px}.footer-grid{grid-template-columns:1fr;}}  
+        </style>  
+    </head>  
+    <body>  
+        <div class="top">ONDITI | AN EXPERIENCE OF ELEGANCE</div>  
+        <header>  
+            <div class="brand">  
+                <img src="images/banner.jpeg" alt="ONDITI">  
+                <div class="logo">ONDITI</div>  
+                <div class="logo-sub">FASHION HOUSE</div>  
+            </div>  
+            <nav>  
+                <a href="index.html">Home</a>  
+                <a href="women.html">Women Fashion</a>  
+                <a href="men.html">Men Fashion</a>  
+                <a href="collections.html">Collections</a>  
+                <a href="african.html">African Wear</a>  
+                <a href="bespoke.html">Bespoke</a>  
+                <a href="cart.html">Shopping Cart</a>  
+                <a href="My Account.html">My Account</a>  
+            </nav>  
+        </header>  <section class="page-heading">  
+        <div class="eyebrow">Almost yours</div>  
+        <h1>Complete Your Order</h1>  
+        <p>A few details, and your ONDITI experience begins.</p>  
+    </section>  
+
+    <div id="emptyCart" class="empty-cart">  
+        <h2>Your Shopping bag is empty</h2>  
+        <p>Discover something beautiful and Add it to your bag.</p>  
+
+        <a href="collections.html" class="action-link">EXPLORE COLLECTIONS</a>  
+    </div>  
+    <main class="checkout-container" id="checkoutContainer">  
+
+        <section class="checkout-section">  
+            <h2 class="section-title">Delivery Information</h2>  
+            <form id="checkoutForm">  
+                <div class="form-grid">  
+                    <div class="form-group">  
+                        <label for="firstName">First Name *</label>  
+                        <input id="firstName" required autocomplete="given-name">  
+                    </div>  
+                    <div class="form-group">  
+                        <label for="lastName">Last Name *</label>  
+                        <input id="lastName" required autocomplete="family-name">  
+                    </div>  
+                      
+                    <div class="form-group">  
+                        <label for="email">Email Address *</label>  
+                        <input id="email" type="email" required autocomplete="email">  
+                    </div>  
+
+                    <div class="form-group">  
+                        <label for="phone">Phone Number *</label>  
+                        <input id="phone" type="tel" required placeholder="+254..." autocomplete="tel">  
+                    </div>  
+
+                    <div class="form-group full">  
+                        <label>How would you like to receive your order? *</label>  
+
+                        <div class="delivery-options">  
+                            <label class="choice">  
+                                <input type="radio" name="deliveryMethod" value="delivery" checked>  
+                                <span>  
+                                    <strong>Home Delivery</strong>  
+                                    <small>Have your order delivered to your address</small>  
+                                </span>  
+                            </label>  
+                            <label class="choice">  
+                                <input type="radio" name="deliveryMethod" value="pickup">  
+                                <span>  
+                                    <strong>Store Pickup</strong>  
+                                    <small>Arrange to collect your order.</small>  
+                                </span>  
+                            </label>  
+                        </div>  
+                    </div>  
+
+                    <div id="deliveryFields" class="form-group full">  
+                        <div class="form-grid">  
+                            <div class="form-group">  
+                                <label for="county">County *</label>  
+                                <input id="county" autocomplete="address-level1">  
+                            </div>  
+                            <div class="form-group">  
+                                <label for="town">Town / City *</label>  
+                                <input id="town" autocomplete="address-level2">  
+                            </div>  
+                            <div class="form-group full">  
+                                <label for="area">Estate / Area *</label>  
+                                <input id="area" placeholder="Enter your estate or area">  
+                            </div>  
+                            <div class="form-group full">  
+                                <label for="address">Street / Building/ Delivery Address *</label>  
+                                <input id="address" placeholder="Enter your complete delivery address">  
+                            </div>  
+
+                            <div class="form-group full">  
+                                <label for="landmark">Nearby Landmark(optional)</label>  
+                                <input id="landmark" placeholder="A nearby landmark to help locate you">  
+                            </div>  
+                        </div>  
+                    </div>  
+                      
+                    <div class="form-group full">  
+                        <label for="notes">Order Notes(Optional)</label>  
+                        <textarea id="notes" placeholder="Any special instructions about your order?"></textarea>  
+                    </div>  
+
+                    <div class="form-group full">  
+                        <h2 class="section-title">Payment Method</h2>  
+                        <label for="paymentMethod">Choose Payment Method *</label>  
+                        <select id="paymentMethod" required>  
+                            <option value="">Select a payment method</option>  
+                            <option value="M-Pesa">M-Pesa</option>  
+                            <option value="Cash on Delivery">Cash on Delivery</option>  
+                            <option value="Pay at Pickup">Pay at Pickup</option>  
+                        </select>  
+
+                        <div class="payment-note" id="paymentMethodNote">  
+                            Payment instruction will be provided when your order is confirmed. This checkout does not process payments yet.  
+                        </div>  
+                    </div>  
+                    <div class="form-group full">  
+                        <label style="display:flex;gap:10px;align-items:flex-start;font-weight:normal">  
+                            <input type="checkbox" id="terms" required style="width:auto;margin-top:2px">  
+                            <span>I Confirm that my Order and delivery information are correct. </span>  
+                        </label>  
+                    </div>  
+                </div>  
+
+                <button type="submit" class="place-order" id="placeOrderButton">  
+                    PLACE MY ORDER  
+                </button>  
+
+                <p class="secure-note">  
+                    Your order details are prepared for confirmation. Online payment processing will be connected when ONDITI'S backend is ready.  
+                </p>  
+            </form>  
+        </section>  
+        <aside class="summary">  
+            <h2>Your Order</h2>  
+            <div id="orderItems"></div>  
+            <div class="totals">  
+                <div class="total-row">  
+                    <span>Subtotal</span>  
+                    <span id="subtotal">Ksh 0</span>  
+                </div>  
+                <div class="total-row">  
+                    <span>Delivery</span>  
+                    <span id="deliveryFee">Ksh 350</span>  
+                </div>  
+                <div class="total-row grand">  
+                    <span>Total</span>  
+                    <span id="grandTotal">Ksh 0</span>  
+                </div>  
+
+                <p class="secure-note">  
+                    Free delivery on orders of Ksh 60,000 and above.  
+                </p>  
+            </div>  
+        </aside>  
+    </main>  
+
+    <section class="success" id="successMessage">  
+        <div class="checkmark">✔️</div>  
+        <h2>Thank You for Choosing ONDITI</h2>  
+        <P>Your order has been prepared successfully.</P>  
+        <p>Order reference:<strong id="orderReference"></strong></p>  
+        <p id="successPayment"></p>  
+        <p id="successDelivery"></p>  
+        <a href="collections.html">CONTINUE SHOPPING</a>  
+    </section>  
+
+    <footer>  
+        <div class="footer-grid">  
+            <div>  
+                <h3>ONDITI</h3>  
+                <P>Elegance is not just worn. It is experienced.</P>  
+            </div>  
+            <div>  
+                <h3>EXPLORE</h3>  
+                <a href="index.html">Home</a>  
+                <a href="collections.html">Collections</a>  
+                <a href="african.html">African Wear</a>  
+            </div>  
+            <div>  
+                <h3>Customer Service</h3>  
+                <a href="contact.html">Contact Us</a>  
+                <a href="appointment.html">Appointments</a>  
+                <a href="tracking.html">Track Order</a>  
+                <a href="cart.html">Shopping Cart</a>  
+            </div>  
+            <div>  
+                <h3>My Account</h3>  
+                <a href="My Account.html">My Account</a>  
+                <a href="login.html">Login</a>  
+                <a href="register.html">Register</a>  
+            </div>  
+        </div>  
+
+    <div class="footer-bottom">  
+        &copy; 2026 ONDITI Fashion House. All Rights Reserved.   
+    </div>  
+    </footer>  
+
+    <script>  
+        const CART_KEY = "onditiCart";  
+        const DELIVERY_FEE=350;  
+        const FREE_DELIVERY_LIMIT=60000;  
+
+        let cart = [];  
+          
+        function formatMoney(amount){  
+            return "Ksh " + Number(amount).toLocaleString("en-KE");  
+        }  
+        function getPrice(value) {  
+            if (typeof value==="number") return value;  
+            return Number(String(value || "0").replace(/[^0-9.]/g, "")) || 0;  
+        }  
+        function getCart() {  
+            try{  
+                const saved = JSON.parse(localStorage.getItem(CART_KEY) || "[]");  
+                return Array.isArray(saved) ? saved : [];  
+            }catch(error){  
+                return[];  
+            }  
+        }  
+        function calculateSubtotal(){  
+            return cart.reduce((total, item)=>{  
+                return total + getPrice(item.price) * Number(item.quantity || 1);  
+            }, 0);  
+        }  
+        function renderOrder(){  
+            const itemsContainer = document.getElementById("orderItems");  
+            const subtotal = calculateSubtotal();  
+            itemsContainer.innerHTML = cart.map(item =>{  
+                const quantity = Number(item.quantity || 1);  
+                const price = getPrice(item.price);  
+                const image = item.image || "images/banner.jpeg";  
+
+                return `  
+                <div class="cart-item">  
+                    <img src="${image}" escapeHTML(item.name || "ONDITI item")  
+                    onerror="this.src='images/banner.jpeg'">  
+                    <div>  
+                        <div class="item-name">${escapeHTML(item.name || "Fashion Item")}</div>  
+                        <div class="item-details"> Size:${escapeHTML(item.size || "Not specified")}<br>  
+                            Quantity:${quantity}  
+                        </div>  
+                    </div>  
+
+                    <div class="item-price">${formatMoney(price * quantity)}</div>  
+                    </div>  
+                    `;  
+            }).join("");  
+
+            const deliveryMethod = document.querySelector(  
+                'input[name="deliveryMethod"]:checked'  
+            )?.value || "delivery";  
+
+            const delivery = deliveryMethod === "pickup"  
+            ? 0  
+            : (subtotal >= FREE_DELIVERY_LIMIT ? 0 : DELIVERY_FEE);  
+
+            document.getElementById("subtotal").textContent = formatMoney(subtotal);  
+            document.getElementById("deliveryFee").innerHTML = delivery === 0 ? '<span class="free-delivery">FREE</span>'  
+            : formatMoney(delivery);  
+
+            document.getElementById("grandTotal").textContent = formatMoney(subtotal + delivery);  
+        }  
+        function escapeHTML(value){  
+        return String(value ?? "").replace(/[&<>"']/g, character =>  
+        ({  
+            "&": "&amp;",  
+            "<": "&lt;",  
+            ">": "&gt;",  
+            '"': "&quot;",  
+            "'": "&#39;"  
+        })[character]
+        );
+        }
+function updateDeliveryFields(){
+
+const method = document.querySelector('input[name="deliveryMethod"]:checked').value;  
+            const fields = document.getElementById("deliveryFields");fields.style.display = method === "delivery" ? "block":"none";["county","town","area","address"].forEach(id=>{document.getElementById(id).required=method==="delivery";});  
+            const payment = document.getElementById("paymentMethod");  
+            if(method === "pickup"){  
+                payment.value="Pay at Pickup";  
+                payment.querySelector('option[value="Pay at Pickup"]').disabled=false;  
+                payment.querySelector('option[value="Cash on Delivery"]').disabled=true;  
+            }else{  
+                payment.querySelector('option[value="Pay at Pickup"]').disabled=true;  
+                payment.querySelector('option[value="Cash on Delivery"]').disabled=false;  
+
+                if (payment.value==="Pay at Pickup") payment.value=""  
+            }  
+            updatePaymentNote();  
+            renderOrder();  
+        }  
+        function updatePaymentNote(){  
+            const method=document.getElementById("paymentMethod").value;  
+            const note=document.getElementById("paymentMethodNote");  
+            const messages={"M-Pesa": "M-Pesa payment processing is not connected yet. Your order will be recorded as awaiting payment instructions.",  
+                "Cash on Delivery": "You have selected Cash on Delivery. Payment arrangements will be confirmed with you.",  
+                "Pay at Pickup": "You have selected payment at pickup. Collection arrangemets will be confirmed with you."  
+            };  
+            note.textContent=messages[method] || "Payment instruction will be provided when your order is confirmed. This checkout does not process payment yet.";  
+        }  
+       function prefillCustomer() {  
+        try{  
+            const users=JSON.parse(localStorage.getItem("onditiUsers")|| "[]");  
+            const loggedInId = localStorage.getItem("onditiLoggedInUser");  
+            const user = users.find(item=>item.id===loggedInId);  
+
+            if (!user) return;  
+            document.getElementById("firstName").value=user.firstName || "";  
+            document.getElementById("lastName").value=user.lastName ||"";  
+            document.getElementById("email").value=user.email ||"";  
+            document.getElementById("phone").value=user.phone ||"";  
+        }catch(error){  
+            console.error("Unable to prefil customer details:",error);  
+
+        }  
+       }  
+       document.querySelectorAll('input[name="deliveryMethod"]').forEach(input=>{  
+        input.addEventListener("change",updateDeliveryFields);  
+       });  
+       document.getElementById("paymentMethod").addEventListener("change", updatePaymentNote);  
+       document.getElementById("checkoutForm").addEventListener("submit", function(event){  
+        event.preventDefault();  
+
+        if (!cart.length) {  
+            alert("Your Shopping cart is empty.");  
+            return;  
+        }  
+        const method=document.querySelector('input[name="deliveryMethod"]:checked').value;  
+        const paymentMethod = document.getElementById("paymentMethod").value;  
+        if (!paymentMethod) {  
+            alert("Please select a payment Method.");  
+            return;  
+        }  
+        if (method==="pickup" && paymentMethod !=="Pay at Pickup" && paymentMethod !== "M-Pesa"){  
+            alert("Please select pay at Pickup or Mpesa for store pickup.");  
+            return;  
+        }  
+        const subtotal = calculateSubtotal();  
+        const delivery = method === "pickup"  
+        ? 0  
+        : (subtotal >= FREE_DELIVERY_LIMIT ? 0 : DELIVERY_FEE);  
+        const orderId = "ON-" + Date.now();  
+        const order = {  
+            orderId: orderId,  
+            id: orderId,  
+            date: new Date().toLocaleDateString(),  
+            createdAt: new Date().toISOString(),  
+            status: "Awaiting Confirmation",  
+            paymentStatus:  "Awaiting Payment",  
+            paymentMethod: paymentMethod,  
+            deliveryMethod: method,  
+            customer: {  
+                firstName: document.getElementById("firstName").value.trim(),   
+                lastName: document.getElementById("lastName").value.trim(),  
+                email: document.getElementById("email").value.trim().toLowerCase(),  
+                phone: document.getElementById("phone").value.trim()},  
+            address: {  
+                county: document.getElementById("county").value.trim(),  
+                town: document.getElementById("town").value.trim(),  
+                area: document.getElementById("area").value.trim(),  
+                street: document.getElementById("address").value.trim(),  
+                landmark: document.getElementById("landmark").value.trim()},  
+            notes: document.getElementById("notes").value.trim(),  
+            items: cart.map(item => ({...item})),  
+            itemsSummary: cart.map(item=>`${item.name} (Size: ${item.size || "N/A"}, Qty: ${item.quantity || 1})`  
+
+            ).join(","),  
+            subtotal: subtotal,  
+            deliveryFee: delivery,  
+            total: subtotal + delivery  
+        };  
+        try{  
+            const existingOrders = JSON.parse(localStorage.getItem("onditiOrders") || "[]");  
+            existingOrders.push(order);  
+            localStorage.setItem("onditiOrders", JSON.stringify(existingOrders));  
+
+            const users = JSON.parse(localStorage.getItem("onditiUsers") || "[]");  
+            const loggedInId = localStorage.getItem("onditiLoggedInUser");  
+            const userIndex = users.findIndex(user => user.id === loggedInId);  
+
+            if (userIndex !== -1){  
+                users[userIndex].orders = users[userIndex].orders || [];  
+                users[userIndex].orders.push(order);  
+                localStorage.setItem("onditiUsers", JSON.stringify(users));  
+            }  
+
+            localStorage.removeItem(CART_KEY);  
+
+            document.getElementById("checkoutContainer").style.display = "none";  
+            document.querySelector(".page-heading").style.display = "none";  
+            document.getElementById("orderReference").textContent = orderId;  
+            document.getElementById("successPayment").textContent = "Payment method: " + paymentMethod;  
+            document.getElementById("successDelivery").textContent = method === "pickup"  
+            ? "collection: Store pickup"  
+            : "Delivery address: " +  
+            order.address.street + ", " +  
+            order.address.area + "," +  
+            order.address.town + "," +  
+            order.address.county;  
+
+            document.getElementById("successMessage").style.display = "block";  
+            window.scrollTo({top: 0, behavior: "smooth"});  
+        }catch (error){  
+            console.error("Order saving error:", error);  
+            alert("We could not save your order. Please try again.");  
+        }  
+       });  
+
+       cart = getCart();  
+       if (!cart.length){  
+        document.getElementById("checkoutContainer").style.display = "none";  
+        document.getElementById("emptyCart").style.display = "block";  
+       }else{  
+        prefillCustomer();  
+        updateDeliveryFields();  
+       }  
+    </script>  
+</body>
+
+</html>

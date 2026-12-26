@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ONDITI | Admin Dashboard</title>
+
+<style>
+/* =====================================
+   1. GENERAL SETTINGS
+===================================== */
+
+:root {
+    --wine: #641b30;
+    --dark-wine: #260609;
+    --gold: #c9953e;
+    --light-gold: #f5d99a;
+    --cream: #f8f1e9;
+    --white: #fffaf4;
+    --text: #241512;
+    --muted: #806e64;
+    --border: #eadbc9;
+    --green: #28703a;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* =====================================
+   2. SIDEBAR
+===================================== */
+
+.sidebar {
+    width: 245px;
+    min-width: 245px;
+    background: linear-gradient(
+        160deg,
+        #30070d,
+        #180304
+    );
+    color: var(--light-gold);
+    padding: 15px 11px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    text-align: center;
+    padding: 10px 5px 20px;
+    border-bottom: 1px solid #805b45;
+}
+
+.logo svg {
+    display: block;
+    margin: auto;
+}
+
+.logo h1 {
+    font-family: Georgia, serif;
+    font-size: 31px;
+    letter-spacing: 3px;
+    margin-top: 2px;
+}
+
+.logo p {
+    color: var(--light-gold);
+    font-family: Georgia, serif;
+    font-size: 15px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 8px;
+    color: white;
+}
+
+.profile-image {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #b98268;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+.profile small {
+    display: block;
+    color: #dfc9b6;
+    margin-top: 5px;
+    font-size: 11px;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.navigation button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    border: none;
+    border-radius: 9px;
+    padding: 11px 12px;
+    background: transparent;
+    color: #f3e5d5;
+    text-align: left;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.navigation button:hover {
+    background: #ffffff18;
+}
+
+.navigation button.active {
+    background: linear-gradient(
+        100deg,
+        #f5d99a,
+        #c58a36
+    );
+    color: #27100b;
+    font-weight: bold;
+}
+
+.nav-icon {
+    width: 21px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.badge-count {
+    margin-left: auto;
+    background: #dc2638;
+    color: white;
+    border-radius: 50%;
+    min-width: 21px;
+    height: 21px;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+}
+
+.tagline {
+    margin-top: auto;
+    padding: 25px 0 10px;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: var(--light-gold);
+    font-size: 15px;
+}
+
+.tagline span {
+    display: block;
+    font-size: 27px;
+}
+
+/* =====================================
+   3. MAIN CONTENT
+===================================== */
+
+main {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+}
+
+.topbar {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 13px;
+}
+
+.top-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+}
+
+.menu-button {
+    border: none;
+    background: transparent;
+    font-size: 23px;
+}
+
+.search {
+    width: 350px;
+    max-width: 100%;
+    border: none;
+    outline: none;
+    border-radius: 25px;
+    background: #f5ede5;
+    padding: 11px 16px;
+    font-size: 12px;
+}
+
+.top-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 13px;
+}
+
+.top-right button {
+    border: none;
+    background: transparent;
+    font-size: 19px;
+}
+
+.notification {
+    position: relative;
+}
+
+.notification span {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #dc2638;
+    color: white;
+    border-radius: 50%;
+    font-size: 10px;
+    padding: 3px 5px;
+}
+
+/* =====================================
+   4. WELCOME BANNER
+===================================== */
+
+.welcome {
+    position: relative;
+    overflow: hidden;
+    min-height: 130px;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    color: white;
+    background: linear-gradient(
+        100deg,
+        #260609,
+        #4a101d 65%,
+        #7b4939
+    );
+}
+
+.welcome-text {
+    position: relative;
+    z-index: 2;
+}
+
+.welcome h1 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+}
+
+.welcome p {
+    color: var(--light-gold);
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 17px;
+    margin-top: 5px;
+}
+
+.welcome-photo {
+    position: absolute;
+    inset: 0 0 0 52%;
+    background-image: url("images/onditi-banner.png");
+    background-size: cover;
+    background-position: center 35%;
+
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 35%
+    );
+
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 35%
+    );
+}
+
+/* =====================================
+   5. STATISTICS CARDS
+===================================== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.stat {
+    padding: 15px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.stat:nth-child(1) {
+    background: #f8e8e8;
+    border: 1px solid #e8c8c8;
+}
+
+.stat:nth-child(2),
+.stat:nth-child(4) {
+    background: #fff0d8;
+    border: 1px solid #ead4ad;
+}
+
+.stat:nth-child(3) {
+    background: linear-gradient(
+        120deg,
+        #74182d,
+        #3c0715
+    );
+    color: white;
+}
+
+.stat-circle {
+    width: 54px;
+    height: 54px;
+    min-width: 54px;
+    border-radius: 50%;
+    background: linear-gradient(
+        120deg,
+        #74182d,
+        #3c0715
+    );
+    display: grid;
+    place-items: center;
+}
+
+.stat:nth-child(2) .stat-circle,
+.stat:nth-child(4) .stat-circle {
+    background: linear-gradient(
+        120deg,
+        #d9a34e,
+        #985a12
+    );
+}
+
+.stat:nth-child(3) .stat-circle {
+    border: 1px solid #d59b79;
+    background: #ffffff18;
+}
+
+.stat-circle svg {
+    width: 31px;
+    height: 31px;
+    stroke: var(--light-gold);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.stat-label {
+    font-size: 13px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 25px;
+    margin: 4px 0;
+}
+
+.growth {
+    color: var(--green);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.stat:nth-child(3) .growth {
+    color: #b9e9b9;
+}
+
+/* =====================================
+   6. PANELS AND HEADINGS
+===================================== */
+
+.panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 2px 8px #4c1b1010;
+    min-width: 0;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 13px;
+}
+
+.panel-heading h2 {
+    font-family: Georgia, serif;
+    font-size: 19px;
+}
+
+.view-all {
+    border: none;
+    background: transparent;
+    color: var(--wine);
+    font-weight: bold;
+    font-size: 12px;
+}
+
+/* =====================================
+   7. SALES AND RECENT ORDERS
+===================================== */
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.chart-legend {
+    font-size: 11px;
+    display: flex;
+    gap: 12px;
+}
+
+.chart-legend span:first-child {
+    color: var(--wine);
+}
+
+.chart-legend span:last-child {
+    color: var(--gold);
+}
+
+.chart {
+    height: 220px;
+    width: 100%;
+}
+
+.chart svg {
+    width: 100%;
+    height: 100%;
+}
+
+.order {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 3px;
+    border-bottom: 1px solid #eee2d7;
+    font-size: 12px;
+}
+
+.order small {
+    display: block;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.order-status {
+    border-radius: 20px;
+    padding: 6px 8px;
+    text-align: center;
+    background: #eee0fa;
+    color: #633c9b;
+    font-size: 11px;
+}
+
+.confirmed {
+    background: #dff2df;
+    color: #28703a;
+}
+
+.pending {
+    background: #ffedca;
+    color: #996018;
+}
+
+.shipped {
+    background: #eee0fa;
+    color: #633c9b;
+}
+
+/* =====================================
+   8. PRODUCTS AND QUICK ACTIONS
+===================================== */
+
+.bottom-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 12px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.product {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid #eee1d3;
+    border-radius: 10px;
+    padding: 8px;
+    min-width: 0;
+}
+
+.product-photo {
+    width: 55px;
+    height: 75px;
+    min-width: 55px;
+    border-radius: 8px;
+    background: #e6d2bf;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+}
+
+.product strong {
+    font-size: 12px;
+}
+
+.product p {
+    color: var(--muted);
+    font-size: 11px;
+    margin: 5px 0;
+}
+
+.progress {
+    height: 7px;
+    background: #eee1d5;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    background: var(--wine);
+    border-radius: 10px;
+}
+
+.product:nth-child(2) .progress span {
+    background: var(--gold);
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.action {
+    border: none;
+    border-radius: 12px;
+    min-height: 95px;
+    padding: 10px 5px;
+    background: linear-gradient(
+        120deg,
+        #74182d,
+        #3c0715
+    );
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.action:nth-child(even) {
+    background: linear-gradient(
+        120deg,
+        #f5d99a,
+        #c58a36
+    );
+    color: #24100b;
+}
+
+.action span {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 9px;
+}
+
+/* =====================================
+   9. OTHER DASHBOARD PAGES
+===================================== */
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.page-content {
+    min-height: 350px;
+}
+
+.page-content h2 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.page-content p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.primary-button {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    background: linear-gradient(
+        120deg,
+        #74182d,
+        #3c0715
+    );
+    color: white;
+    font-weight: bold;
+}
+
+/* =====================================
+   10. DARK THEME
+===================================== */
+
+body.dark {
+    background: #171313;
+    color: #f6e9dc;
+}
+
+body.dark .topbar,
+body.dark .panel {
+    background: #261e1c;
+    border-color: #493532;
+    color: #f6e9dc;
+}
+
+body.dark .search {
+    background: #382c29;
+    color: white;
+}
+
+body.dark .muted,
+body.dark .product p,
+body.dark .order small {
+    color: #c1aaa0;
+}
+
+body.dark .product {
+    border-color: #493532;
+}
+
+body.dark .page-content p {
+    color: #c1aaa0;
+}
+
+/* =====================================
+   11. RESPONSIVE DESIGN
+===================================== */
+
+@media(max-width:1100px) {
+
+    .sidebar {
+        width: 210px;
+        min-width: 210px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .content-grid,
+    .bottom-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:700px) {
+
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        display: none;
+        width: 100%;
+    }
+
+    .sidebar.mobile-open {
+        display: flex;
+    }
+
+    main {
+        padding: 9px;
+    }
+
+    .topbar {
+        padding: 11px;
+    }
+
+    .top-right {
+        gap: 9px;
+    }
+
+    .search {
+        width: 190px;
+    }
+
+    .welcome {
+        min-height: 120px;
+        padding: 18px;
+    }
+
+    .welcome h1 {
+        font-size: 23px;
+    }
+
+    .welcome p {
+        font-size: 13px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .stat {
+        padding: 10px;
+        gap: 7px;
+    }
+
+    .stat-circle {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+    }
+
+    .stat strong {
+        font-size: 19px;
+    }
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .actions {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .chart {
+        height: 180px;
+    }
+}
+
+@media(max-width:400px) {
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .search {
+        width: 140px;
+    }
+
+    .order {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .order-status {
+        grid-column: 2;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- =====================================
+     SIDEBAR
+===================================== -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="logo">
+
+        <!-- GOLD HANGER LOGO -->
+
+        <svg width="100" height="65"
+             viewBox="0 0 100 65"
+             fill="none">
+
+            <path
+                d="M50 5 C40 5 40 17 50 21"
+                stroke="#E8C77F"
+                stroke-width="2.5"
+                stroke-linecap="round"
+            />
+
+            <path
+                d="M50 21 L10 52 Q50 43 90 52 L50 21Z"
+                stroke="#E8C77F"
+                stroke-width="3"
+                stroke-linejoin="round"
+            />
+
+        </svg>
+
+        <h1>ONDITI</h1>
+        <p>Fashion &amp; Tailoring</p>
+
+    </div>
+
+    <div class="profile">
+
+        <div class="profile-image">👩🏽</div>
+
+        <div>
+            <strong>Admin</strong>
+            <small>Super Administrator</small>
+        </div>
+
+    </div>
+
+    <nav class="navigation" id="navigation">
+
+        <button class="active" data-page="Dashboard">
+            <span class="nav-icon">⌂</span>
+            Dashboard
+        </button>
+
+        <button data-page="Products">
+            <span class="nav-icon">◇</span>
+            Products
+        </button>
+
+        <button data-page="Categories & Collections">
+            <span class="nav-icon">▧</span>
+            Categories &amp; Collections
+        </button>
+
+        <button data-page="Orders">
+            <span class="nav-icon">🛍</span>
+            Orders
+            <span class="badge-count">8</span>
+        </button>
+
+        <button data-page="Custom Tailoring">
+            <span class="nav-icon">✂</span>
+            Custom Tailoring
+        </button>
+
+        <button data-page="Appointments">
+            <span class="nav-icon">▦</span>
+            Appointments
+            <span class="badge-count">3</span>
+        </button>
+
+        <button data-page="Customers">
+            <span class="nav-icon">♙</span>
+            Customers
+        </button>
+
+        <button data-page="Payments">
+            <span class="nav-icon">＄</span>
+            Payments
+        </button>
+
+        <button data-page="Inventory">
+            <span class="nav-icon">★</span>
+            Inventory
+        </button>
+
+        <button data-page="Reviews">
+            <span class="nav-icon">♧</span>
+            Reviews
+        </button>
+
+        <button data-page="Reports">
+            <span class="nav-icon">▤</span>
+            Reports
+        </button>
+
+        <button data-page="Settings">
+            <span class="nav-icon">⚙</span>
+            Settings
+        </button>
+
+    </nav>
+
+    <div class="tagline">
+        Elegance in Every Detail
+        <svg width="200" height="30" viewBox="0 0 200 30" fill="none" xmlns="http://w3.org">
+        <path d="M10 25C45 5 110 28 190 8C125 22 50 1 10 25Z" fill="#E5B874"/>
+        </svg>
+    </div>
+
+</aside>
+
+
+<!-- =====================================
+     MAIN CONTENT
+===================================== -->
+
+<main>
+
+    <!-- TOP BAR -->
+
+    <header class="topbar">
+
+        <div class="top-left">
+
+            <button class="menu-button"
+                    id="menuButton">
+                ☰
+            </button>
+
+            <input
+                class="search"
+                type="search"
+                placeholder="⌕ Search orders, products, or customers..."
+            >
+
+        </div>
+
+        <div class="top-right">
+
+            <button class="notification">
+                ♧
+                <span>5</span>
+            </button>
+
+            <span>Friday, May 16, 2025</span>
+
+            <button title="Sign out">⇥</button>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================
+         DASHBOARD PAGE
+    ===================================== -->
+
+    <section class="page active" id="Dashboard">
+
+
+        <!-- WELCOME BANNER -->
+
+        <div class="welcome">
+
+            <div class="welcome-text">
+
+                <h1>Welcome back, Admin!</h1>
+
+                <p>
+                    Here's what's happening with ONDITI today.
+                </p>
+
+            </div>
+
+            <div class="welcome-photo"></div>
+
+        </div>
+
+
+        <!-- STATISTICS -->
+
+        <div class="stats">
+
+
+            <!-- TOTAL ORDERS -->
+
+            <div class="stat">
+
+                <div class="stat-circle">
+
+                    <!-- SHOPPING BAG ICON -->
+
+                    <svg viewBox="0 0 40 40">
+
+                        <path d="M9 14 H31 L34 35 H6 L9 14Z"/>
+
+                        <path
+                            d="M14 16 V11 A6 6 0 0 1 26 11 V16"
+                        />
+
+                    </svg>
+
+                </div>
+
+                <div>
+
+                    <div class="stat-label">
+                        Total Orders
+                    </div>
+
+                    <strong>248</strong>
+
+                    <div class="growth">↑ 12%</div>
+
+                </div>
+
+            </div>
+
+
+            <!-- TAILORING REQUESTS -->
+
+            <div class="stat">
+
+                <div class="stat-circle">
+                    <svg viewBox="0 0 40 40">
+
+                        <path d="M7 7 L33 33"/>
+                        <path d="M33 7 L7 33"/>
+                        <path d="M10 5 L5 10 L10 15 L15 10Z"/>
+                        <path d="M30 25 L25 30 L30 35 L35 30Z"/>
+
+                    </svg>
+                </div>
+
+                <div>
+
+                    <div class="stat-label">
+                        Tailoring Requests
+                    </div>
+
+                    <strong>89</strong>
+
+                    <div class="growth">↑ 8%</div>
+
+                </div>
+
+            </div>
+
+
+            <!-- APPOINTMENTS -->
+
+            <div class="stat">
+
+                <div class="stat-circle">
+                    <svg viewBox="0 0 40 40">
+
+                        <rect x="5" y="9" width="30" height="26" rx="3"/>
+
+                        <path d="M12 4 V13"/>
+                        <path d="M28 4 V13"/>
+                        <path d="M5 17 H35"/>
+                        <path d="M13 23 H18"/>
+                        <path d="M23 23 H28"/>
+                        <path d="M13 28 H18"/>
+
+                    </svg>
+                </div>
+
+                <div>
+
+                    <div class="stat-label">
+                        Appointments
+                    </div>
+
+                    <strong>72</strong>
+
+                    <div class="growth">↑ 15%</div>
+
+                </div>
+
+            </div>
+
+
+            <!-- TOTAL REVENUE -->
+
+            <div class="stat">
+
+                <div class="stat-circle">
+                    <svg viewBox="0 0 40 40">
+
+                        <ellipse cx="15" cy="9" rx="10" ry="4"/>
+                        <path d="M5 9 V22 C5 27 25 27 25 22 V9"/>
+                        <path d="M5 15 C5 20 25 20 25 15"/>
+                        <path d="M5 21 C5 26 25 26 25 21"/>
+                        <path d="M25 16 C39 16 39 25 25 25"/>
+                        <path d="M25 22 C39 22 39 31 25 31"/>
+
+                    </svg>
+                </div>
+
+                <div>
+
+                  <div class="stat-label">
+                    Total Revenue
+                  </div>
+
+                  <strong style="font-size:20px">
+                    Ksh 487,500
+                  </strong>
+                  <div class="growth">1 18%</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SALES AND ORDERS -->
+             <div class="content-grid">
+
+
+                <!-- SALES OVERVIEW -->
+                 <section class="panel">
+                  <div class="panel-heading">
+
+                    <h2>⫷⫸ Sales Overview</h2>
+
+                    <div class="chart-legend">
+                        <span>🔴 Orders</span>
+                        <span>🟡 Revenue (ksh)</span>
+                    </div>
+                  </div>
+                  <div class="chart">
+                    <svg viewBox="0 0 600 220"
+                        preserveAspectRatio="none">
+
+                        <defs>
+                            <linearGradient
+                                id="wineGradient"
+                                x1="0" x2="0"
+                                y1="0" y2="1">
+
+                                <stop offset="0"
+                                    stop-color="#8b2944"
+                                    stop-opacity=".35"/>
+                                <stop offset="1"
+                                    stop-color="#8b2944"
+                                    stop-opacity=".02"/>
+                            </linearGradient>
+                        </defs>
+
+                        <g stroke="#e9dfd5" stroke-width="1">
+                            <path d="M35 25 H580"/>
+                            <path d="M35 70 H580"/>
+                            <path d="M35 115 H580"/>
+                            <path d="M35 160 H580"/>
+                        </g>
+                        <g fill="#75665d" font-size="11">
+                            <text x="3" y="28">150</text>
+                            <text x="8" y="73">100</text>
+                            <text x="15" y="118">50</text>
+                            <text x="19" y="163">0</text>
+
+                            <text x="40" y="202">Apr 17</text>
+                            <text x="170" y="202">Apr 24</text>
+                            <text x="300" y="202">May 01</text>
+                            <text x="430" y="202">May 08</text>
+                            <text x="535" y="202">May 16</text>
+                        </g>
+                        <path
+                            d="M35 130 L80 85 L125 100 L170 65 L215 98 L260 72 L305 90 L350 82 L395 110 L440 75 L485 60 L530 66 L580 35 L580 160 L35 160Z"
+                            FILL="url(#wineGradient)"/>
+                        <path
+                            d="M35 130 L80 85 L125 100 L170 65 L215 98 L260 72 L305 90 L350 82 L395 110 L440 75 L485 60 L530 66 L580 35" 
+                            fill="none"
+                            stroke="#74182d"
+                            stroke-width="3"/>
+                        <path
+                            d="M35 105 L80 88 L125 74 L170 80 L215 54 L260 67 L305 44 L350 62 L395 35 L440 58 L485 45 L530 51 L580 23"
+                            fill="none"
+                            stroke="#c9953e"
+                            stroke-width="3"/>
+                        
+                        <g fill="#74182d">
+                            <circle cx="35" cy="130" r="3"/>
+                            <circle cx="170" cy="65" r="3"/>
+                            <circle cx="305" cy="90" r="3"/>
+                            <circle cx="440" cy="75" r="3"/>
+                            <circle cx="580" cy="35" r="3"/>
+                        </g>
+                        <g fill="#c9953e">
+                            <circle cx="80" cy="88" r="3"/>
+                            <circle cx="215" cy="54" r="3"/>
+                            <circle cx="395" cy="35" r="3"/>
+                            <circle cx="580" cy="23" r="3"/>
+                        </g>
+                    </svg>
+                  </div>
+                 </section>
+
+                 <!--recent orders-->
+                 <section class="panel">
+                    
+                 </section>
+             </div>

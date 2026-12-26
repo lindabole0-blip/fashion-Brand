@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <title>About ONDITI | Fashion House</title>
+        <style>
+            *{margin:0;padding:0;box-sizing: border-box;}
+            :root{--burgundy:#641b30;--gold:#c5a46d;--black:#111111;--ivory:#f8f5f0;--grey:#777777;--white:#ffffff;}
+            body{font-family:Georgia,serif;color:var(--black);background:var(--white);line-height:1.7;}
+            a{text-decoration:none;color:inherit;}
+            .announcement{background:var(--burgundy);color:white;text-align:center;padding:10px;font-size:11px;letter-spacing:2px;}
+            header{padding:22px 6%;text-align:center;border-bottom:1px solid #eee;}
+            .logo-area img{width:60px;height:60px;object-fit:contain;}
+            .logo-area h1{color:var(--burgundy);font-size:32px;letter-spacing:7px;}
+            .logo-area p{color:var(--gold);font-size:10px;letter-spacing:4px;}
+            nav{display:flex;justify-content:center;flex-wrap:wrap;gap:23px;margin-top:20px;}
+            nav a{font-size:11px;text-tranform:uppercase;letter-spacing:1px;transition:.3s;}
+            .hero{min-height:570px;background:linear-gradient(rgba(0,0,0.35)rgba(0,0,0,0.45)),url("images/about-hero.jpeg")center/cover;display:flex;justify-content:center;align-items:center;text-align:center;color:white;padding:50px 7%;}
+            .hero-content{max-width:850px;}
+            .hero small{color:var(--gold);letter-spacing:5px;font-size:12px;}
+            .hero h2{font-size:clamp(43px,7vw,76px);font-weight:normal;line-height:1.15;margin:22px 0;color:#641b30;}
+            .hero p{max-width:650px;margin:auto;font-size:15px;color:var(--burgundy);}
+            .gold-line{height:2px;width:65px;background:var(--gold);margin:25px auto;}
+            .intro{padding:90px 10%;text-align:center;background:var(--ivory);}
+            .section-label{color:var(--gold);font-size:11px;letter-spacing:4px;text-transform:uppercase;}
+            .intro h2{color:var(--burgundy);font-size:clamp(32px, 5vw, 47px);font-weight:normal;margin:18px 0;}
+            .intro p{max-width:850px;margin:auto;color:#555;font-size:15px;}
+            .story{padding:90px 8%;display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center;}
+            .story-image img{width:100%;height:570px;object-fit:cover;}
+            .story-text .section-label{display:block;}
+            .story-text h2{color:var(--burgundy);font-size:43px;font-weight:normal;line-height:1.2;margin:18px 0 25px;}
+            .story-text p{color:var(--grey);font-size:14px;margin-bottom:18px;}
+            .philosophy{padding:85px;background:var(--burgundy);color:white;text-align:center;}
+            .philosophy h2{font-size:43px;font:normal;margin:15px 0;}
+            .philosophy .section-label{color:var(--gold);}
+            .philosophy-intro{max-width:720px;margin:auto;font-size:14px;color:#eee;}
+            .values{display:grid;grid-template-columns:repeat(3, 1fr);gap:30px;margin-top:55px;}
+            .value{padding:30px 20px;border:1px solid rgba(197,164,109,.5);}
+            .value .number{color:var(--gold);font-size:30px;margin-bottom:15px;}
+            .value p{color:#eee;font-size:13px;}
+            .heritage{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:60px;padding:90px 8%;background:var(--ivory);}
+            .heritage-text p{color:var(--grey);font-size:14px;margin-bottom:18px;}
+            .heritage-image img{width:100%;height:520px;object-fit:cover;}
+            .craft{padding:90px 8%;text-align:center;}
+            .craft h2{font-size:43px;font-weight:43px;font-weight:normal;color:var(--burgundy);margin:15px 0;}
+            .craft-intro{max-width:720px;margin:auto;color:var(--grey);font-size:14px;}
+            .craft-grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:25px;margin-top:50px;}
+            .craft-card{text-align:left;}
+            .craft-card img{width:100%;height:320px;object-fit:cover;}
+            .craf-card h3{color:var(--burgundy);font-weight:normal;font-size:21px;margin:18px 0 8px;}
+            .craft-card p{color:var(--grey);font-size:13px;}
+            .promise{padding:90px 8%;background:var(--black);color:white;text-align:center;}
+            .promise h2{font-size:43px;font-weight:normal;margin:15px 0;}
+            .promise p{max-width:750px;margin:auto;font-size:14px;color:#ccc;}
+            .cta{padding:85px 7%;text-align:center;background:var(--ivory);}
+            .cta h2{color:var(--burgundy);font-size:42px;font-weight:normal;margin-bottom:15px;}
+            .cta p{color:var(--grey);font-size:14px;margin-bottom:30px;}
+            .cta-bottom{display:flex;justify-content:center;flex-wrap:wrap;gap:15px;}
+            .btn{display:inline-block;padding:15px 30px;background:var(--burgundy);color:white;font-size:11px;letter-spacing:2px;transition:.3s;}
+            .btn:hover{background:var(--black);}
+            .btn-outline{background:transparent;border:1px solid var(--burgundy);color:var(--burgundy);}
+            .btn-outline:hover{background:var(--burgundy);color:white;}
+            footer{background:var(--black);color:white;padding:55px 7% 20px;}
+            .footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:35px;}
+            .footer-column h3{color:var(--gold);font-size:17px;font-weight:normal;margin:18px;}
+            .footer-column, .footer-column a{color:#ccc;font-size:13px;margin-bottom:11px;}
+            .footer-column a{display:block;transition:.3s;}
+            .footer-column a:hover{color:var(--gold);}
+            .footer-bottom{border-top:1px solid #444;margin-top:40px;padding-top:20px;text-align:center;color:#aaa;font-size:12px;}
+            @media(max-width:850px){.story,.heritage{grid-template-columns:1fr;gap:35px;}.story-image img,.heritage-image img{height:450px}.values,.craft-grid{grid-template-columns:repeat(2, 1fr);}.footer-grid{grid-template-columns:repeat(2, 1fr);}}
+            @media(max-width:550px){header{padding:20px 4%;}nav{gap:13px;}nav a{font-size:10px;}.hero{min-height:430px;}.hero{min-height:430px}.intro,.story,.heritage,.craft,.philosophy,.promise,.cta{padding:60px 6%;}.story-image img,.heritage-image img{height:350px;}.values,.craft-grid,.footer-grid{grid-template-columns:1fr;}.story-text h2,.heritage-text h2,.craft h2,.promise h2,.cta h2{font-size:34px;}.craft-card img{height:300px;}.footer-grid{text-align:center;}}
+        </style>
+    </head>
+    <body>
+     <div class="announcement">
+        ONDITI - AN EXPERIENCE OF ELEGANCE
+     </div>
+
+     <header>
+        <div class="logo-area">
+            <img src="images/banner.jpeg" alt="ONDITI Logo">
+            <h1>ONDITI</h1>
+            <p>FASHION HOUSE</p>
+
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="women.html">Women</a>
+            <a href="men.html">Men</a>
+            <a href="collections.html">Collections</a>
+            <a href="african.html">African Wear</a>
+            <a href="bespoke.html">Bespoke</a>
+            <a href="apppointment">Appointments</a>
+            <a href="cart.html">Shopping Cart</a>
+            <a href="My Account.html">My Account</a>
+        </nav>
+     </header>
+    <section class="hero">
+
+        <div class="hero-content">
+            <small>THE WORLD OF ONDITI</small>
+
+            <h2>Where Elegance Meets Identity</h2>
+
+            <div class="gold-line"></div>
+            <p>
+                A celebration of individuality, timeless style and the beauty of fashion. Discover the philosophy behind the ONDITI experience.
+            </p>
+        </div>
+    </section>
+
+    <section class="intro">
+        <div class="section-label">ABOUT ONDITI</div>
+        <h2>More than Fashion.<br>A statement of Identity.</h2>
+        <p>ONDITI THE BRAND is as a fashion house where personal expresion meets thoughtful design. We celebrate the individuality of every customer through clothing that reflects confidence, elegance and character.From contemporary ready-to-wear collections to personalised bespoke creations, our world is built around the belief that what you wear should feel like you.</p>
+
+    </section>
+    <section class="story">
+        <div class="story-image">
+            <img src="images/story.jpeg"
+            alt="ONDITI fashion editorial">
+
+        </div>
+        <div class="story-text">
+            <span class="section-label">OUR STORY</span>
+            <h2>An Expression of Style, Crafted With Purpose.</h2>
+
+            <p>
+                ONDITI was conceived from a love for fashion, creativity and power of personal style from the Founder(Mr Andy Onditi).
+                It represents an aspiration to create a fashion destination where elegance is not limited to occasions, trends or seasons.
+            </p>
+
+            <p>
+                We envision a brand that brings together the sophiscation of contemporary fashion and the richness of Africa-inspired design, creating clothing that feels distinctive and meaningful.
+            </p>
+            <p>
+                Every collection is an opportunity to explore individuality, celebrate creativity and express the beauty of dressing with intention.
+            </p>
+        </div>
+    </section>
+    <section class="philosophy">
+        <div class="section-label">WHAT DEFINES US</div>
+        <h2>The ONDITI Philosophy</h2>
+        <p class="philosophy-intro">
+            Our philosophy is rooted in the belief that fashion should be expressive, thoughtful and personal. These principles guide the world we are building.
+        </p>
+        <div class="values">
+            <div class="value">
+            <div class="number">01</div>
+            <h3>Individuality</h3>
+            <p>Every person has a unique identity. We celebrate personal expression through distinctive fashion and thoughtful design.</p>
+            </div>
+
+            <div class="value">
+                <div class="number">02</div>
+                <h3>Elegance</h3>
+                <p>
+                    We appreciate refined details, balanced silhouettes and a sense of style that remains beautiful beyond passing trends.
+                </p>
+            </div>
+
+            <div class="value">
+                <div class="number">03</div>
+                <h3>Creativity</h3>
+                <p>
+                    Fashion is an art of imagination. We embrace new ideas, creative exploration and freedom to express them.
+                </p>
+            </div>
+        </div>
+
+     </section>
+
+     <section class="heritage">
+        <div class="heritage-text">
+            <span class="section-label">OUR DESIGN INSPIRATION</span>
+            <h2>Celebrating African Heritage Through Fashion</h2>
+
+            <p>
+                African fashion carries stories of identity, artistry, culture and creativity. Its colours, patterns, textiles and craftsmanship provide a rich source of inspiration.
+            </p>
+
+            <p>
+                At ONDITI, we envision a space where African-inspired aesthitics can meet contemporary silhouettes, creating fashion that feels both culturally expressive and modern.
+            </p>
+
+            <p>
+                From coordinated family attire to statement occasion wear and contemporary African couture, our collections celebrate the possibilities of African-inspired fashion.
+            </p>
+            <a href="african.html" class="btn">EXPLORE AFRICAN WEAR</a>
+        </div>
+        <div class="heritage-image">
+            <img src="images/african couture.jpeg" alt="African-inspired fashion collection">
+        </div>
+     </section>
+
+     <section class="craft">
+        <div class="section-label">THE ART OF DESIGN</div>
+        <h2>Fashion With Attention to Detail</h2>
+
+        <p class="craft-intro">
+            From the first inspiration to the finished garment, we believe the beauty of fashion lies in the details, the choices and the creativity behind every design.
+        </p>
+
+        <div class="craft-grid">
+            <div class="craft-card">
+                <img src="images/craft1.jpeg" alt="Fashion design inspiration">
+                <h3>Thoughtful Design</h3>
+                <p>
+                    Designs inspired by individuality, refined aesthetics and creative expression.
+                </p>
+            </div>
+            <div class="craft-card">
+                <img src="images/fabric.jpeg" alt="Luxury fabric selection">
+                <h3>Fabric & Texture</h3>
+                <p>
+                    Exploring colours, textures and fabrics that bring character to every creation.
+                </p>
+            </div>
+            <div class="craft-card">
+                <img src="images/tailoring.jpeg" alt="Fashion tailoring craftsmanship">
+                <h3>Personalised Craftsmanship</h3>
+                <p>A bespoke experience built around personal preferences,measurements and individual design ideas.</p>
+            </div>
+        </div>
+     </section>
+     <section class="promise">
+        <div class="section-label">OUR VISION</div>
+        <h2>A World Where Everyone can Express Their Style</h2>
+        <div class="gold-line"></div>
+         <p>
+            We aspire to build ONDITI into a distinctive fashion destination that celebrates creativity, personal expression, contemporary elegance and African-inspired fashion. Our vision is to create experiences and collections that make every customer feel seen, confident and beautifully represented.
+         </p>
+     </section>
+     <section class="cta">
+        <div class="section-label">DISCOVER YOUR ONDITI EXPERIENCE</div>
+        <h2>Your Style Begins Here.</h2>
+        <p>Explore our collections or work with us to bring your own fashion vision to life.</p>
+        
+        <div class="cta-buttons">
+            <a href="collections.html" class="btn">
+                EXPLORE OUR COLLECTION
+            </a>
+            <a href="bespoke.html" class="btn btn-outline">
+                DISCOVER BESPOKE
+            </a>
+        </div>
+     </section>
+     <footer>
+        <div class="footer-grid">
+            <div class="footer-column">
+            <h3>ONDITI</h3>
+            <p>
+                A fashion house devoted to elegance, individuality, craftsmanship and timeless style.
+            </p>
+            </div>
+            <div class="footer-column">
+                <h3>EXPLORE</h3>
+                <a href="index.html">Home</a>
+                <a href="women.html">Women's Fashion</a>
+                <a href="men.html">Men's Fashion</a>
+                <a href="collections.html">Our Collection</a>
+                <a href="african.html">African Wear</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Customer Service</h3>
+                <a href="about.html">About Us</a>
+                <a href="appointment.html">Appointments</a>
+                <a href="bespoke.html">Bespoke</a>
+                <a href="tracking.html">Track Order</a>
+                <a href="cart.html">Shopping Cart</a>
+            </div>
+            <div class="footer-column">
+                <h3>My Account</h3>
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+                <a href="My Account.html">My Account</a>
+                <a href="checkout.html">Check Out</a>
+            </div>
+
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 ONDITI Fashion House. All Rights Reserved.
+        </div>
+     </footer>
+
+    </body>
+</html>

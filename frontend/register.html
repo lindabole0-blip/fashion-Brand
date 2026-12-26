@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Your Account | ONDITI</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--wine:#641b30;--gold:#c5a46d;--black:#111;--cream:#f8f5f1;--grey:#777}
+body{font-family:Georgia,serif;background:var(--cream);color:var(--black)}
+a{text-decoration:none;color:inherit}
+.top{background:var(--wine);color:white;text-align:center;padding:10px;font-size:11px;letter-spacing:2px}
+header{background:white;padding:20px 5%;text-align:center;border-bottom:1px solid #eee}
+.logo{font-size:31px;letter-spacing:7px;color:var(--wine)}
+.logo-sub{font-size:10px;letter-spacing:4px;color:var(--gold)}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:22px;margin-top:18px}
+nav a{font-size:11px;letter-spacing:1px;text-transform:uppercase}
+nav a:hover{color:var(--gold)}
+.main{min-height:85vh;display:grid;grid-template-columns:1fr 1fr}
+.visual{background:linear-gradient(#0005,#0008),url('images/register.jpeg') center/cover;display:flex;align-items:center;justify-content:center;text-align:center;color:white;padding:40px}
+.visual-inner{max-width:450px}
+.visual h2{font-size:52px;font-weight:normal;margin-bottom:20px}
+.visual p{font-size:15px;line-height:1.8}
+.line{width:60px;height:2px;background:var(--gold);margin:20px auto}
+.form-area{display:flex;justify-content:center;align-items:center;padding:55px 8%}
+.form-box{width:100%;max-width:540px}
+.tag{font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+.form-box h1{font-size:36px;color:var(--wine);font-weight:normal;margin:12px 0}
+.subtitle{color:var(--grey);font-size:14px;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.group{margin-bottom:18px}
+.group.full{grid-column:1/-1}
+label{display:block;font-size:12px;color:var(--wine);margin-bottom:8px}
+input,select{width:100%;padding:13px;border:1px solid #ddd;background:white;font-family:Arial;font-size:14px;outline:none}
+input:focus{border-color:var(--gold)}
+.password-wrap{position:relative}
+.password-wrap input{padding-right:70px}
+.toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--wine);cursor:pointer;font-size:12px}
+.strength{height:4px;background:#ddd;margin-top:8px;overflow:hidden}
+.strength span{display:block;height:100%;width:0;transition:.3s}
+.strength-text{font-family:Arial;font-size:11px;color:var(--grey);margin-top:5px}
+.check{display:flex;align-items:flex-start;gap:10px;margin:18px 0;font-family:Arial;font-size:12px;color:#555;line-height:1.6}
+.check input{width:auto;margin-top:4px}
+.check a{color:var(--wine);text-decoration:underline}
+.btn{width:100%;background:var(--wine);color:white;padding:16px;border:0;letter-spacing:2px;font-size:12px;cursor:pointer;transition:.3s}
+.btn:hover{background:var(--black)}
+.login-link{text-align:center;margin-top:22px;font-size:13px;color:#555}
+.login-link a{color:var(--wine);font-weight:bold}
+footer{background:#111;color:#ccc;text-align:center;padding:30px;font-size:12px}
+footer span{color:var(--gold)}
+@media(max-width:850px){.main{grid-template-columns:1fr}.visual{min-height:300px}.visual h2{font-size:42px}.form-area{padding:45px 6%}}
+@media(max-width:500px){nav{gap:12px}.grid{grid-template-columns:1fr}.group.full{grid-column:auto}.form-box h1{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="top">ONDITI — AN EXPERIENCE OF ELEGANCE</div>
+<header>
+    <img src="images/banner.jpeg" alt="ONDITI Logo" style="width:55px;height:55px;object-fit:contain">
+    <div class="logo">ONDITI</div>
+    <div class="logo-sub">FASHION HOUSE</div>
+    
+</header>
+
+<main class="main">
+    <section class="visual">
+        <div class="visual-inner">
+            <h2>Become Part of ONDITI</h2>
+            <div class="line"></div>
+            <p>Discover timeless fashion, personalized experiences and a wardrobe that speaks to your individuality.</p>
+        </div>
+    </section>
+
+    <section class="form-area">
+        <div class="form-box">
+            <div class="tag">Your private fashion space</div>
+            <h1>Create an Account</h1>
+            <p class="subtitle">Join ONDITI and enjoy a personalized shopping experience.</p>
+
+            <form id="registerForm">
+                <div class="grid">
+                    <div class="group">
+                        <label for="first">First Name *</label>
+                        <input id="first" required autocomplete="given-name">
+                    </div>
+                    <div class="group">
+                        <label for="last">Last Name *</label>
+                        <input id="last" required autocomplete="family-name">
+                    </div>
+                    <div class="group full">
+                        <label for="email">Email Address *</label>
+                        <input id="email" type="email" required autocomplete="email">
+                    </div>
+                    <div class="group full">
+                        <label for="phone">Phone Number *</label>
+                        <input id="phone" type="tel" required autocomplete="tel" placeholder="+254...">
+                    </div>
+                    <div class="group">
+                        <label for="birthday">Date of Birth</label>
+                        <input id="birthday" type="date">
+                    </div>
+                    <div class="group">
+                        <label for="gender">Gender (optional)</label>
+                        <select id="gender">
+                            <option value="">Prefer not to say</option>
+                            <option>Female</option>
+                            <option>Male</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="group full">
+                        <label for="password">Create Password *</label>
+                        <div class="password-wrap">
+                            <input id="password" type="password" required minlength="8" autocomplete="new-password">
+                            <button type="button" class="toggle" onclick="toggle('password',this)">Show</button>
+                        </div>
+                        <div class="strength"><span id="strengthBar"></span></div>
+                        <div class="strength-text" id="strengthText">Use at least 8 characters.</div>
+                    </div>
+                    <div class="group full">
+                        <label for="confirm">Confirm Password *</label>
+                        <div class="password-wrap">
+                            <input id="confirm" type="password" required minlength="8" autocomplete="new-password">
+                            <button type="button" class="toggle" onclick="toggle('confirm',this)">Show</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="check">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">I agree to ONDITI's terms and privacy policy.</label>
+                </div>
+
+                <div class="check">
+                    <input type="checkbox" id="marketing">
+                    <label for="marketing">I would like to receive updates about collections, offers and fashion news.</label>
+                </div>
+
+                <button class="btn" type="submit">CREATE MY ACCOUNT</button>
+            </form>
+
+            <div class="login-link">
+                Already have an account? <a href="login.html">Sign In</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>© 2026 <span>ONDITI</span> Fashion House. All Rights Reserved.</footer>
+
+<script>
+function toggle(id,button){
+    const field=document.getElementById(id);
+    field.type=field.type==="password"?"text":"password";
+    button.textContent=field.type==="password"?"Show":"Hide";
+}
+
+const password=document.getElementById("password");
+password.addEventListener("input",function(){
+    const value=this.value;
+    let score=0;
+    if(value.length>=8)score++;
+    if(/[A-Z]/.test(value))score++;
+    if(/[0-9]/.test(value))score++;
+    if(/[^A-Za-z0-9]/.test(value))score++;
+
+    const bar=document.getElementById("strengthBar");
+    const txt=document.getElementById("strengthText");
+    const widths=["25%","50%","75%","100%"];
+    const colors=["#b44","#c98c4b","#a58c40","#567b51"];
+    const messages=["Weak password","Fair password","Good password","Strong password"];
+
+    bar.style.width=score?widths[score-1]:"0";
+    bar.style.background=score?colors[score-1]:"transparent";
+    txt.textContent=score?messages[score-1]:"Use at least 8 characters.";
+});
+
+document.getElementById("registerForm").addEventListener("submit",function(e){
+    e.preventDefault();
+
+    const p=document.getElementById("password").value;
+    const c=document.getElementById("confirm").value;
+
+    if(p!==c){
+        alert("Your passwords do not match.");
+        return;
+    }
+
+    if(p.length<8){
+        alert("Your password must have at least 8 characters.");
+        return;
+    }
+
+    const email=document.getElementById("email").value.trim().toLowerCase();
+
+    try{
+        const users=JSON.parse(localStorage.getItem("onditiUsers")||"[]");
+
+        if(users.some(u=>u.email===email)){
+            alert("This email already has an account. Please log in.");
+            window.location.href="login.html";
+            return;
+        }
+
+        const user={
+            id:"USR-"+Date.now(),
+            firstName:document.getElementById("first").value.trim(),
+            lastName:document.getElementById("last").value.trim(),
+            email:email,
+            phone:document.getElementById("phone").value.trim(),
+            birthday:document.getElementById("birthday").value,
+            gender:document.getElementById("gender").value,
+            password:p,
+            marketing:document.getElementById("marketing").checked,
+            createdAt:new Date().toISOString(),
+            addresses:[],
+            wishlist:[],
+            orders:[]
+        };
+
+        users.push(user);
+        localStorage.setItem("onditiUsers",JSON.stringify(users));
+
+        alert("Account created. Please log in to continue.");
+        window.location.href="login.html";
+
+    }catch(err){
+        alert("Unable to create account in this browser.");
+    }
+});
+</script>
+</body>
+</html>

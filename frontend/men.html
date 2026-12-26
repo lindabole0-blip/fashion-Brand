@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Men's Collection | Bole Fashion House</title>
+
+<style>
+
+/* =========================================
+   BOLE FASHION HOUSE - MEN
+   STANDALONE HTML AND CSS
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    --black: #101010;
+    --gold: #C5A15B;
+    --light-gold: #E5CC91;
+    --ivory: #F5F0E8;
+    --white: #FFFFFF;
+    --burgundy: #54232F;
+    --grey: #777777;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ivory);
+    color: var(--black);
+    width: 100%;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.header {
+    background: var(--black);
+    color: var(--white);
+    padding: 10px 15px 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.brand-banner {
+    width: 100%;
+    max-width: 950px;
+    margin: auto;
+}
+
+.brand-banner img {
+    width: 100%;
+    height: auto;
+}
+
+.brand-identity {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px auto;
+}
+
+.brand-mark {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+.brand-name {
+    text-align: center;
+}
+
+.brand-name h1 {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--gold);
+    font-size: 48px;
+    letter-spacing: 8px;
+    line-height: 1;
+}
+
+.brand-name p {
+    font-size: 10px;
+    color: var(--white);
+    letter-spacing: 5px;
+    margin-top: 7px;
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.navbar {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.navbar a {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    text-align: center;
+    padding: 12px 8px;
+    color: var(--ivory);
+    font-size: 11px;
+    letter-spacing: 2px;
+    border-bottom: 1px solid rgba(197,161,91,0.3);
+    transition: 0.3s;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: var(--gold);
+}
+
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.men-hero {
+    min-height: 620px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,0.88),
+            rgba(0,0,0,0.25)
+        ),
+        url("images/men-hero.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+
+    padding: 80px 8%;
+    color: white;
+}
+
+.men-hero-content {
+    max-width: 650px;
+    animation: fadeIn 1s ease;
+}
+
+.men-subtitle {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: 700;
+}
+
+.men-hero h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 7vw, 85px);
+    line-height: 1.05;
+    font-weight: 500;
+    margin: 20px 0;
+}
+
+.men-hero h2 span {
+    color: var(--gold);
+    font-style: italic;
+    display: block;
+}
+
+.men-hero-content > p:not(.men-subtitle) {
+    max-width: 500px;
+    color: #DDDDDD;
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.men-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--black);
+    padding: 15px 25px;
+    border: 1px solid var(--gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.men-btn:hover {
+    background: transparent;
+    color: var(--gold);
+}
+
+.men-btn-outline {
+    background: transparent;
+    color: var(--white);
+    border-color: var(--white);
+}
+
+.men-btn-outline:hover {
+    background: var(--white);
+    color: var(--black);
+}
+
+
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.men-introduction {
+    background: var(--ivory);
+    text-align: center;
+    padding: 85px 10%;
+}
+
+.men-introduction h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 55px);
+    font-weight: 500;
+    margin: 15px 0;
+}
+
+.men-introduction > p:last-child {
+    max-width: 750px;
+    margin: auto;
+    color: var(--grey);
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading > p {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: 700;
+}
+
+.section-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 55px);
+    font-weight: 500;
+    margin: 10px 0;
+}
+
+.section-heading > span {
+    font-size: 13px;
+    color: var(--grey);
+}
+
+
+/* =========================================
+   CATEGORIES
+========================================= */
+
+.men-categories {
+    background: var(--black);
+    color: var(--white);
+    padding: 90px 7%;
+}
+
+.men-category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.men-category-card {
+    position: relative;
+    height: 380px;
+    overflow: hidden;
+    border-radius: 6px;
+}
+
+.men-category-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.6s;
+}
+
+.men-category-card:hover img {
+    transform: scale(1.06);
+}
+
+.men-category-caption {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 40px 18px 20px;
+    background: linear-gradient(
+        transparent,
+        rgba(0,0,0,0.9)
+    );
+}
+
+.men-category-caption h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    color: var(--light-gold);
+}
+
+.men-category-caption p {
+    color: #DDDDDD;
+    font-size: 12px;
+}
+
+
+/* =========================================
+   FEATURED PRODUCTS
+========================================= */
+
+.men-featured {
+    background: var(--ivory);
+    padding: 90px 7%;
+}
+
+.men-product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.men-product-card {
+    background: var(--white);
+    overflow: hidden;
+}
+
+.men-product-image {
+    height: 400px;
+    position: relative;
+    overflow: hidden;
+}
+
+.men-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.men-product-card:hover img {
+    transform: scale(1.04);
+}
+
+.product-label {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--black);
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding: 8px 10px;
+}
+
+.men-product-info {
+    padding: 20px 15px;
+}
+
+.men-product-info > p {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #9B783C;
+}
+
+.men-product-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    margin: 8px 0;
+}
+
+.men-product-info > span {
+    display: block;
+    color: var(--grey);
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.men-product-info a {
+    display: inline-block;
+    color: #8B692E;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 5px;
+}
+
+
+/* =========================================
+   BESPOKE TAILORING
+========================================= */
+
+.men-custom {
+    background: var(--black);
+    color: var(--white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+    padding: 90px 7%;
+}
+
+.men-custom-image img {
+    width: 100%;
+    height: 540px;
+    object-fit: cover;
+}
+
+.men-custom-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 5vw, 60px);
+    line-height: 1.1;
+    font-weight: 500;
+    margin: 20px 0;
+}
+
+.men-custom-content h2 span {
+    display: block;
+    color: var(--gold);
+    font-style: italic;
+}
+
+.men-custom-content > p:not(.men-subtitle) {
+    color: #CCCCCC;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.men-custom-content ul {
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.men-custom-content li {
+    color: var(--light-gold);
+    font-size: 13px;
+    padding: 8px 0;
+}
+
+.men-custom-content li::before {
+    content: "✦ ";
+    color: var(--gold);
+}
+
+
+/* =========================================
+   READY TO WEAR
+========================================= */
+
+.men-ready {
+    background: var(--white);
+    padding: 90px 7%;
+}
+
+.men-ready-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.men-ready-content img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+}
+
+.men-ready-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.men-ready-content p {
+    color: var(--grey);
+    margin-bottom: 25px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   BRAND STORY
+========================================= */
+
+.men-about {
+    background: var(--burgundy);
+    color: var(--white);
+    text-align: center;
+    padding: 90px 10%;
+}
+
+.men-about > p:first-child {
+    color: var(--light-gold);
+    letter-spacing: 4px;
+    font-size: 11px;
+}
+
+.men-about h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 45px;
+    font-weight: 500;
+    margin: 15px 0;
+}
+
+.men-about > p:last-child {
+    max-width: 750px;
+    margin: auto;
+    color: #E8DCDC;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+    background: var(--black);
+    color: var(--white);
+    padding: 65px 7% 20px;
+
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+}
+
+.footer-brand h2 {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--gold);
+    font-size: 45px;
+    letter-spacing: 6px;
+}
+
+.footer-brand p {
+    font-size: 10px;
+    letter-spacing: 5px;
+}
+
+.footer-brand span {
+    display: block;
+    color: var(--grey);
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-links h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: #CCCCCC;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+}
+
+.copyright {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--grey);
+    font-size: 11px;
+    border-top: 1px solid #333;
+    padding-top: 20px;
+}
+
+
+/* =========================================
+   RESPONSIVE - TABLETS
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .men-category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .men-product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .men-custom {
+        gap: 30px;
+    }
+
+    .footer {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .header {
+        padding: 5px 12px 20px;
+    }
+
+    .brand-identity {
+        margin: 15px auto;
+        gap: 8px;
+    }
+
+    .brand-mark {
+        width: 40px;
+        height: 40px;
+    }
+
+    .brand-name h1 {
+        font-size: 38px;
+        letter-spacing: 6px;
+    }
+
+    .brand-name p {
+        font-size: 8px;
+        letter-spacing: 3px;
+    }
+
+    .navbar a {
+        max-width: 100%;
+        font-size: 10px;
+        padding: 12px;
+    }
+
+    .men-hero {
+        min-height: 480px;
+        padding: 55px 7%;
+        background-position: center;
+    }
+
+    .men-hero h2 {
+        font-size: 48px;
+    }
+
+    .men-introduction {
+        padding: 65px 7%;
+    }
+
+    .men-categories,
+    .men-featured,
+    .men-ready,
+    .men-custom,
+    .men-about {
+        padding: 65px 5%;
+    }
+
+    .men-category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .men-category-card {
+        height: 250px;
+    }
+
+    .men-category-caption {
+        padding: 25px 10px 15px;
+    }
+
+    .men-category-caption h3 {
+        font-size: 20px;
+    }
+
+    .men-category-caption p {
+        font-size: 10px;
+    }
+
+    .men-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .men-product-image {
+        height: 240px;
+    }
+
+    .men-product-info {
+        padding: 12px 9px;
+    }
+
+    .men-product-info h3 {
+        font-size: 20px;
+    }
+
+    .men-product-info > span {
+        font-size: 10px;
+    }
+
+    .men-product-info a {
+        font-size: 9px;
+    }
+
+    .men-custom {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .men-custom-image img {
+        height: 350px;
+    }
+
+    .men-ready-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .men-ready-content img {
+        height: 300px;
+    }
+
+    .men-about h2 {
+        font-size: 35px;
+    }
+
+    .footer {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .footer-links {
+        align-items: center;
+    }
+
+}
+
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 360px) {
+
+    .brand-name h1 {
+        font-size: 32px;
+        letter-spacing: 4px;
+    }
+
+    .brand-mark {
+        width: 35px;
+        height: 35px;
+    }
+
+    .men-category-card {
+        height: 220px;
+    }
+
+    .men-product-image {
+        height: 210px;
+    }
+
+}
+
+
+/* =========================================
+   ANIMATION
+========================================= */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     HEADER
+========================================= -->
+
+<header class="header">
+
+    <div class="brand-banner">
+        <img src="images/banner.jpeg"
+             alt="ONDITI Fashion House">
+    </div>
+
+   
+
+        <div class="brand-name">
+            <h1>ONDITI</h1>
+            <p>FASHION HOUSE</p>
+        </div>
+
+    
+
+    <nav class="navbar">
+        <a href="index.html">Home</a>
+        <a href="women.html">Women</a>
+        <a href="collections.html">Collections</a>
+        <a href="bespoke.html">Custom Designs</a>
+        <a href="My Account.html">My Account</a>
+        <a href="cart.html">Shopping Cart</a>
+    </nav>
+
+</header>
+
+
+<!-- =========================================
+     HERO
+========================================= -->
+
+<section class="men-hero">
+
+    <div class="men-hero-content">
+
+        <p class="men-subtitle">
+            ONDITI MEN'S COLLECTION
+        </p>
+
+        <h2>
+            A Standard
+            <span>Beyond Ordinary.</span>
+        </h2>
+
+        <p>
+            Refined tailoring, exceptional craftsmanship
+            and sophisticated style.
+
+            Discover luxury suits, African-inspired
+            creations and modern essentials designed
+            for the distinguished gentleman.
+        </p>
+
+        <a href="#categories" class="men-btn">
+            EXPLORE COLLECTION
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     INTRODUCTION
+========================================= -->
+
+<section class="men-introduction">
+
+    <p class="men-subtitle">
+        THE ONDITI GENTLEMAN
+    </p>
+
+    <h2>Elegance in Every Detail.</h2>
+
+    <p>
+        A gentleman's wardrobe is more than clothing.
+
+        It is an expression of character, confidence,
+        ambition and personal style.
+
+        Onditi Fashion House combines modern sophistication
+        with timeless craftsmanship to create fashion
+        that leaves a lasting impression.
+    </p>
+
+</section>
+
+
+<!-- =========================================
+     CATEGORIES
+========================================= -->
+
+<section class="men-categories" id="categories">
+
+    <div class="section-heading">
+
+        <p>EXPLORE THE COLLECTION</p>
+
+        <h2>Men's Fashion</h2>
+
+        <span>
+            Discover the wardrobe of a distinguished gentleman.
+        </span>
+
+    </div>
+
+
+    <div class="men-category-grid">
+
+
+        <a href="#featured" class="men-category-card">
+
+            <img src="images/suit A.jpeg"
+                 alt="Luxury men's suits">
+
+            <div class="men-category-caption">
+                <h3>Luxury Suits</h3>
+                <p>Tailored to perfection</p>
+            </div>
+
+        </a>
+
+
+        <a href="#featured" class="men-category-card">
+
+            <img src="images/category-men-african.jpg"
+                 alt="Men's African wear">
+
+            <div class="men-category-caption">
+                <h3>African Wear</h3>
+                <p>Heritage and sophistication</p>
+            </div>
+
+        </a>
+
+
+        <a href="#featured" class="men-category-card">
+
+            <img src="images/category-men-shirts.jpg"
+                 alt="Luxury men's shirts">
+
+            <div class="men-category-caption">
+                <h3>Designer Shirts</h3>
+                <p>Refined essentials</p>
+            </div>
+
+        </a>
+
+
+        <a href="#featured" class="men-category-card">
+
+            <img src="images/category-men-trousers.jpg"
+                 alt="Men's designer trousers">
+
+            <div class="men-category-caption">
+                <h3>Trousers</h3>
+                <p>Modern silhouettes</p>
+            </div>
+
+        </a>
+
+
+        <a href="#featured" class="men-category-card">
+
+            <img src="images/category-men-casual.jpg"
+                 alt="Men's casual luxury">
+
+            <div class="men-category-caption">
+                <h3>Luxury Casual</h3>
+                <p>Relaxed sophistication</p>
+            </div>
+
+        </a>
+
+
+        <a href="#featured" class="men-category-card">
+
+            <img src="images/category-men-accessories.jpg"
+                 alt="Men's luxury accessories">
+
+            <div class="men-category-caption">
+                <h3>Accessories</h3>
+                <p>The finishing touch</p>
+            </div>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     FEATURED DESIGNS
+========================================= -->
+
+<section class="men-featured" id="featured">
+
+    <div class="section-heading">
+
+        <p>CURATED FOR THE GENTLEMAN</p>
+
+        <h2>Featured Designs</h2>
+
+        <span>
+            Discover signature creations from Bole.
+        </span>
+
+    </div>
+
+
+    <div class="men-product-grid">
+
+
+        <!-- PRODUCT 1 -->
+
+        <article class="men-product-card">
+
+            <div class="men-product-image">
+
+                <img src="images/men-suit-1.jpg"
+                     alt="Luxury tailored black suit">
+
+                <span class="product-label">
+                    CUSTOM DESIGN
+                </span>
+
+            </div>
+
+            <div class="men-product-info">
+
+                <p>FORMAL COLLECTION</p>
+
+                <h3>The Royal Suit</h3>
+
+                <span>Price available on request</span>
+
+                <a href="bespoke.html">
+                    REQUEST THIS DESIGN
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- PRODUCT 2 -->
+
+        <article class="men-product-card">
+
+            <div class="men-product-image">
+
+                <img src="images/african outfit.jpg"
+                    alt="luxury African men's outfit">
+
+                <span class="product-label">
+                    CUSTOM DESIGN.
+                </span>
+
+                
+            </div>
+
+                <div class="men-product-info">
+                    <p>AFRICAN COLLECTION</p>
+                    <h3>The Heritage Ensemble</h3>
+                    <span>Price available on request</span>
+                    <a href="bespoke.html">
+                        REQUEST THIS DESIGN
+                    </a>
+                </div>
+        </article>
+
+        <article class="men-product-card">
+                    <div class="men-product-image">
+
+                        <img src="images/men shirt.jpg"
+                            alt="Designer men's shirt">
+                        <span class="product-label">
+                            READY TO WEAR.
+                        </span>
+                    </div>
+                    <div class="men-product-info">
+                        <p>ESSENTIAL COLLECTION</p>
+                        <h3>The signature shirt</h3>
+                        <span>Price available on request</span>
+
+                        <a href="collections.html">
+                            VIEW DESIGN.
+                        </a>
+                    </div>
+        </article>
+        <article class="men-product-card">
+            <div class="men-product-image">
+
+                <img src="images/men suit B.jpg"
+                     alt="Designer men's Suit">
+                <span class="product-label">
+                    READY TO WEAR
+                </span>
+            </div>
+
+            <div class="men-product-info">
+                <p>EXECUTIVE COLLECTION</p>
+                <h3>The Executive</h3>
+
+                <span>Price available on request</span>
+                <a href="collections.html">
+                    VIEW DESIGN
+                </a>
+            </div>
+        </article> 
+    </div>
+</section>
+
+
+<section class="men-custom" id="custom-design">
+    <div class="men-custom-image">
+
+        <img src="images/custom-men jpg"
+            alt="Bespoke men's tailoring">
+
+    </div>
+
+    <div class="men-custom-content">
+        <p class="men-subtitle">
+            THE ART OF BESPOKE.
+        </p>
+        <h2>
+            Tailored
+            <span> For You</span>
+        </h2>
+        <P> 
+            A perfect suit begins with your vision.
+            Choose your preferred design, explore personalisation
+            and book a fitiing with our fashion house.
+        </P>
+    <ul>
+
+        <li>Personalised tailoring</li>
+        <li>Proffesional fitting appointments</li>
+        <li>Premium fabrics</li>
+        <li>Custom African designs</li>
+        <li>Exceptional craftmanship</li>
+    </ul>
+    <a href="appointment.html" class="=men-btn">
+        BOOK YOUR FITTING
+    </a>
+
+    </div>
+</section>
+
+<section class="men-ready" id="ready to wear">
+    <div class="section-heading">
+
+        <p>READY FOR YOU</p>
+
+        <h2>Ready to wear</h2>
+        <span>
+            Explore finished designs available for purchase.
+        </span>
+    </div>
+
+    <div class="men-ready-content">
+        <img src="images/readywear.jpg"
+        alt="Men's ready to wear collection">
+
+        <div>
+            <h2>Style without waiting</h2>
+            <p>Discover completed pieces, choose your size, explore available designs and shop your favourite outfits</p>
+            <a href="collections.html" class="men-btn">
+                SHOP THE COLLECTION
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="men-about" id="about">
+    <p>ONDITI THE BRAND</p>
+    <h2>Designing with Distinction.</h2>
+
+    <p>Onditi fashion house celebrates the art of dressing 
+        well through refined designs, beautiful fabrics and exceptional craftmanship.
+
+        We create fashion for men who brings elegance, individuality and quality.
+    </p>
+
+</section>
+
+ <footer class="footer">
+
+        <div class="footer-brand">
+
+            <h2>ONDITI</h2>
+
+            <p>FASHION HOUSE</p>
+
+            <span>
+                The art of luxury fashion.
+            </span>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <h3>Collections</h3>
+
+            <a href="women.html">Women</a>
+            <a href="african.html">African Wear</a>
+            <a href="collections.html">Designer Collections</a>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <h3>Customer Care</h3>
+
+            <a href="appointment.html">Book a Fitting</a>
+            <a href="My Account.html">My Account</a>
+            <a href="bespoke.html">Custom Designs</a>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <h3>Contact</h3>
+
+            <a href="contact.html">Contact Us</a>
+
+        </div>
+
+
+        <div class="copyright">
+
+            © 2026 ONDITI Fashion House.
+            All Rights Reserved.
+
+        </div>
+
+    </footer>
+
+
+</body>
+</html>
+            

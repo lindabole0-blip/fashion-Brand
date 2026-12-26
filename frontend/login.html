@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | ONDITI</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--wine:#641b30;--gold:#c5a46d;--black:#111;--cream:#f8f5f1;--grey:#777}
+body{font-family:Georgia,serif;background:var(--cream);color:var(--black)}
+a{text-decoration:none;color:inherit}
+.top{background:var(--wine);color:white;text-align:center;padding:10px;font-size:11px;letter-spacing:2px}
+header{background:white;padding:20px 5%;text-align:center;border-bottom:1px solid #eee}
+.logo{font-size:31px;letter-spacing:7px;color:var(--wine)}
+.logo-sub{font-size:10px;letter-spacing:4px;color:var(--gold)}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:22px;margin-top:18px}
+nav a{font-size:11px;letter-spacing:1px;text-transform:uppercase}
+nav a:hover{color:var(--gold)}
+.main{min-height:80vh;display:grid;grid-template-columns:1fr 1fr}
+.visual{background:linear-gradient(#0005,#0008),url('images/login.jpeg') center/cover;display:flex;align-items:center;justify-content:center;text-align:center;color:white;padding:40px}
+.visual-inner{max-width:450px}
+.visual h2{font-size:55px;font-weight:normal;margin-bottom:20px}
+.visual p{font-size:15px;line-height:1.8}
+.line{width:60px;height:2px;background:var(--gold);margin:20px auto}
+.form-area{display:flex;justify-content:center;align-items:center;padding:60px 9%}
+.form-box{width:100%;max-width:460px}
+.tag{font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+.form-box h1{font-size:40px;color:var(--wine);font-weight:normal;margin:15px 0}
+.subtitle{color:var(--grey);font-size:14px;margin-bottom:35px}
+.group{margin-bottom:23px}
+label{display:block;font-size:12px;color:var(--wine);margin-bottom:8px}
+input{width:100%;padding:15px;border:1px solid #ddd;background:white;font-family:Arial;font-size:14px;outline:none}
+input:focus{border-color:var(--gold)}
+.password-wrap{position:relative}
+.password-wrap input{padding-right:70px}
+.toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--wine);cursor:pointer;font-size:12px}
+.options{display:flex;justify-content:space-between;align-items:center;margin:15px 0 25px;font-family:Arial;font-size:12px;gap:12px}
+.remember{display:flex;gap:8px;align-items:center}
+.remember input{width:auto}
+.options a{color:var(--wine)}
+.btn{width:100%;background:var(--wine);color:white;padding:16px;border:0;letter-spacing:2px;font-size:12px;cursor:pointer;transition:.3s}
+.btn:hover{background:var(--black)}
+.register-link{text-align:center;margin-top:25px;font-size:13px;color:#555}
+.register-link a{color:var(--wine);font-weight:bold}
+.divider{display:flex;align-items:center;gap:15px;margin:25px 0;color:#aaa;font-size:12px}
+.divider:before,.divider:after{content:"";height:1px;background:#ddd;flex:1}
+.message{display:none;padding:12px;background:#f4e5e7;color:var(--wine);font-size:13px;margin-bottom:20px}
+footer{background:#111;color:#ccc;text-align:center;padding:30px;font-size:12px}
+footer span{color:var(--gold)}
+@media(max-width:850px){.main{grid-template-columns:1fr}.visual{min-height:300px}.visual h2{font-size:42px}.form-area{padding:50px 6%}}
+@media(max-width:500px){nav{gap:12px}.form-box h1{font-size:32px}}
+</style>
+</head>
+<body>
+
+<div class="top">ONDITI — AN EXPERIENCE OF ELEGANCE</div>
+
+<header>
+    <img src="images/banner.jpeg" alt="ONDITI Logo" style="width:55px;height:55px;object-fit:contain">
+    <div class="logo">ONDITI</div>
+    <div class="logo-sub">FASHION HOUSE</div>
+   
+</header>
+
+<main class="main">
+    <section class="visual">
+        <div class="visual-inner">
+            <h2>Welcome Back</h2>
+            <div class="line"></div>
+            <p>Your style. Your space. Your ONDITI experience. Return to a world of timeless fashion and refined elegance.</p>
+        </div>
+    </section>
+
+    <section class="form-area">
+        <div class="form-box">
+            <div class="tag">Your ONDITI Account</div>
+            <h1>Sign In</h1>
+            <p class="subtitle">Sign in to explore collections and manage your fashion experience.</p>
+
+            <div class="message" id="message"></div>
+
+            <form id="loginForm">
+                <div class="group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" required autocomplete="email" placeholder="Enter your email">
+                </div>
+
+                <div class="group">
+                    <label for="password">Password *</label>
+                    <div class="password-wrap">
+                        <input type="password" id="password" required autocomplete="current-password" placeholder="Enter your password">
+                        <button type="button" class="toggle" onclick="togglePassword()">Show</button>
+                    </div>
+                </div>
+
+                <div class="options">
+                    <label class="remember">
+                        <input type="checkbox" id="remember">
+                        Remember me
+                    </label>
+                    <a href="#" id="forgot">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn">SIGN IN</button>
+            </form>
+
+            <div class="divider">OR</div>
+
+            <div class="register-link">
+                New to ONDITI? <a href="register.html">Create an Account</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>© 2026 <span>ONDITI</span> Fashion House. All Rights Reserved.</footer>
+
+<script>
+function togglePassword(){
+    const field=document.getElementById("password");
+    const button=document.querySelector(".toggle");
+    field.type=field.type==="password"?"text":"password";
+    button.textContent=field.type==="password"?"Show":"Hide";
+}
+
+const message=document.getElementById("message");
+
+function showMessage(text){
+    message.textContent=text;
+    message.style.display="block";
+}
+
+document.getElementById("forgot").addEventListener("click",function(e){
+    e.preventDefault();
+    alert("Password recovery will be available once ONDITI's secure backend and email service are connected.");
+});
+
+document.getElementById("loginForm").addEventListener("submit",function(e){
+    e.preventDefault();
+
+    const email=document.getElementById("email").value.trim().toLowerCase();
+    const password=document.getElementById("password").value;
+
+    try{
+        const users=JSON.parse(localStorage.getItem("onditiUsers")||"[]");
+        const user=users.find(u=>u.email===email&&u.password===password);
+
+        if(!user){
+            const registered=users.some(u=>u.email===email);
+
+            if(!registered){
+                showMessage("We could not find an account with this email. Please create an account first.");
+                setTimeout(()=>{
+                    if(confirm("Would you like to create an ONDITI account now?")){
+                        window.location.href="register.html";
+                    }
+                },100);
+            }else{
+                showMessage("Incorrect password. Please check your password and try again.");
+            }
+            return;
+        }
+
+        localStorage.setItem("onditiLoggedInUser",user.id);
+
+        const destination=localStorage.getItem("onditiRedirectAfterLogin");
+
+        localStorage.removeItem("onditiRedirectAfterLogin");
+
+        alert("Welcome back to ONDITI.");
+
+        if(destination && destination!=="login.html" && destination!=="register.html"){
+            window.location.href=destination;
+        }else{
+            window.location.href="collections.html";
+        }
+
+    }catch(err){
+        showMessage("Unable to sign in. Please try again.");
+    }
+});
+</script>
+
+</body>
+</html>

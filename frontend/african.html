@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ONDITI | African Heritage Collection</title>
+
+<style>
+:root{
+    --green:#82967A;
+    --green-dark:#465943;
+    --camel:#B89A76;
+    --pink:#E8C9CC;
+    --blue:#C3D8E6;
+    --burgundy:#501526;
+    --gold:#C6A15A;
+    --ivory:#F8F5F0;
+    --black:#181818;
+    --white:#FFFFFF;
+    --grey:#777777;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI',Arial,sans-serif;
+    background:var(--ivory);
+    color:var(--black);
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+img{
+    max-width:100%;
+}
+
+/* ANNOUNCEMENT */
+
+.announcement{
+    background:var(--green-dark);
+    color:white;
+    text-align:center;
+    padding:12px;
+    font-size:11px;
+    letter-spacing:3px;
+}
+
+/* HEADER */
+
+header{
+    text-align:center;
+    padding:30px 15px;
+    background:var(--ivory);
+}
+
+.logo{
+    width:75px;
+    height:75px;
+    object-fit:contain;
+    display:block;
+    margin:auto auto 12px;
+}
+
+.brand{
+    font-family:Georgia,serif;
+    font-size:43px;
+    letter-spacing:8px;
+    color:var(--burgundy);
+}
+
+.tagline{
+    letter-spacing:4px;
+    font-size:12px;
+    color:var(--gold);
+    margin-top:10px;
+}
+
+/* NAVIGATION */
+
+nav{
+    background:var(--black);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:16px;
+    padding:22px;
+}
+
+nav a{
+    color:white;
+    font-size:12px;
+    letter-spacing:2px;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:var(--gold);
+}
+
+nav .cart-link{
+    color:var(--gold);
+}
+
+/* HERO */
+
+.hero{
+    min-height:550px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:50px 20px;
+
+    background:
+    linear-gradient(rgba(34,45,30,.55),rgba(34,45,30,.55)),
+    url('images/african wear.jpeg');
+
+    background-position:center;
+    background-size:cover;
+    color:white;
+}
+
+.hero-content{
+    max-width:850px;
+}
+
+.hero-label{
+    color:var(--pink);
+    font-size:12px;
+    letter-spacing:5px;
+    margin-bottom:25px;
+}
+
+.hero h2{
+    font-family:Georgia,serif;
+    font-size:60px;
+    font-weight:normal;
+    line-height:1.2;
+    margin-bottom:25px;
+}
+
+.hero p{
+    max-width:700px;
+    margin:auto;
+    line-height:2;
+    font-size:15px;
+}
+
+.hero-buttons{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+    margin-top:35px;
+}
+
+.btn{
+    display:inline-block;
+    padding:16px 28px;
+    font-size:12px;
+    letter-spacing:2px;
+    transition:.3s;
+    cursor:pointer;
+}
+
+.btn-green{
+    background:var(--green);
+    color:white;
+    border:1px solid var(--green);
+}
+
+.btn-outline{
+    border:1px solid var(--gold);
+    color:white;
+    background:transparent;
+}
+
+.btn:hover{
+    background:var(--gold);
+    color:var(--black);
+}
+
+/* INTRO */
+
+.intro{
+    text-align:center;
+    padding:85px 20px 50px;
+}
+
+.intro-label{
+    color:var(--gold);
+    letter-spacing:5px;
+    font-size:12px;
+    margin-bottom:20px;
+}
+
+.intro h2{
+    font-family:Georgia,serif;
+    font-weight:normal;
+    font-size:40px;
+    color:var(--green-dark);
+}
+
+.intro p{
+    max-width:750px;
+    margin:20px auto 0;
+    color:var(--grey);
+    line-height:1.9;
+}
+
+/* CATEGORY STRIP */
+
+.category-strip{
+    max-width:1150px;
+    margin:0 auto 60px;
+    padding:0 20px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.category{
+    text-align:center;
+    padding:35px 20px;
+    transition:.3s;
+}
+
+.category:nth-child(1){
+    background:#DDE7D7;
+}
+
+.category:nth-child(2){
+    background:#E7D6C2;
+}
+
+.category:nth-child(3){
+    background:#DCE8F0;
+}
+
+.category h3{
+    font-family:Georgia,serif;
+    font-size:27px;
+    color:var(--green-dark);
+    margin-bottom:12px;
+    font-weight:normal;
+}
+
+.category p{
+    color:#555;
+    font-size:14px;
+    line-height:1.8;
+}
+
+/* PRODUCTS */
+
+.product-section{
+    padding:20px 5% 80px;
+}
+
+.section-header{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.section-header .label{
+    color:var(--gold);
+    letter-spacing:4px;
+    font-size:12px;
+    margin-bottom:15px;
+}
+
+.section-header h2{
+    font-family:Georgia,serif;
+    font-weight:normal;
+    font-size:38px;
+    color:var(--green-dark);
+}
+
+.section-header p{
+    color:var(--grey);
+    line-height:1.8;
+    max-width:650px;
+    margin:15px auto;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+    max-width:1250px;
+    margin:auto;
+}
+
+.product-card{
+    background:white;
+    border:1px solid #e6e0d9;
+    transition:.3s;
+}
+
+.product-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+}
+
+.product-card img{
+    width:100%;
+    height:420px;
+    object-fit:cover;
+    display:block;
+    background:#e8e4dc;
+}
+
+.product-info{
+    padding:25px;
+    text-align:center;
+}
+
+.product-category{
+    color:var(--camel);
+    font-size:11px;
+    letter-spacing:3px;
+    margin-bottom:12px;
+}
+
+.product-info h3{
+    font-family:Georgia,serif;
+    font-size:24px;
+    color:var(--burgundy);
+    font-weight:normal;
+    margin-bottom:12px;
+}
+
+.product-info p{
+    color:var(--grey);
+    font-size:14px;
+    line-height:1.8;
+}
+
+.price{
+    color:var(--gold);
+    font-weight:bold;
+    font-size:20px;
+    margin:20px 0;
+}
+
+.product-info select{
+    width:100%;
+    padding:13px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    background:white;
+    font-size:14px;
+}
+
+.add-btn{
+    width:100%;
+    padding:15px;
+    background:var(--green-dark);
+    color:white;
+    border:none;
+    cursor:pointer;
+    letter-spacing:2px;
+    transition:.3s;
+}
+
+.add-btn:hover{
+    background:var(--burgundy);
+}
+
+.add-btn:disabled{
+    background:#777;
+    cursor:default;
+}
+
+/* BESPOKE PROMOTION */
+
+.bespoke{
+    background:var(--camel);
+    padding:90px 20px;
+    text-align:center;
+    color:white;
+}
+
+.bespoke .label{
+    letter-spacing:5px;
+    font-size:12px;
+    margin-bottom:20px;
+    color:var(--burgundy);
+}
+
+.bespoke h2{
+    font-family:Georgia,serif;
+    font-size:43px;
+    font-weight:normal;
+    margin-bottom:25px;
+}
+
+.bespoke p{
+    max-width:700px;
+    margin:auto;
+    line-height:2;
+}
+
+.bespoke .btn{
+    margin-top:35px;
+    background:var(--burgundy);
+    color:white;
+}
+
+/* FOOTER */
+
+footer{
+    background:var(--black);
+    color:white;
+    text-align:center;
+    padding:55px 20px;
+}
+
+footer h3{
+    font-family:Georgia,serif;
+    font-size:30px;
+    letter-spacing:5px;
+}
+
+.footer-tagline{
+    color:var(--gold);
+    letter-spacing:3px;
+    margin-top:12px;
+    font-size:12px;
+}
+
+.footer-links{
+    margin:30px auto;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.footer-links a{
+    color:white;
+    font-size:13px;
+    transition:.3s;
+}
+
+.footer-links a:hover{
+    color:var(--gold);
+}
+
+.footer-divider{
+    max-width:700px;
+    height:1px;
+    background:#444;
+    margin:30px auto;
+}
+
+.footer-message{
+    color:#ccc;
+    margin-top:20px;
+    line-height:1.8;
+}
+
+.copyright{
+    color:#aaa;
+    font-size:13px;
+    margin-top:20px;
+}
+
+/* NOTIFICATION */
+
+.toast{
+    position:fixed;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+    width:90%;
+    max-width:450px;
+    background:var(--green-dark);
+    color:white;
+    padding:20px;
+    border:1px solid var(--gold);
+    display:none;
+    z-index:9999;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+
+.toast p{
+    line-height:1.7;
+}
+
+.toast-buttons{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:15px;
+}
+
+.toast-buttons button{
+    border:none;
+    padding:12px 15px;
+    cursor:pointer;
+    background:var(--gold);
+    color:black;
+}
+
+.toast-buttons .continue{
+    background:white;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .products{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .category-strip{
+        grid-template-columns:1fr;
+    }
+
+    .hero h2{
+        font-size:48px;
+    }
+}
+
+@media(max-width:600px){
+
+    .brand{
+        font-size:34px;
+        letter-spacing:5px;
+    }
+
+    nav{
+        gap:15px;
+    }
+
+    .hero{
+        min-height:480px;
+    }
+
+    .hero h2{
+        font-size:38px;
+    }
+
+    .hero p{
+        font-size:14px;
+    }
+
+    .intro h2{
+        font-size:32px;
+    }
+
+    .products{
+        grid-template-columns:1fr;
+    }
+
+    .product-card img{
+        height:400px;
+    }
+
+    .section-header h2{
+        font-size:32px;
+    }
+
+    .bespoke h2{
+        font-size:35px;
+    }
+
+    .footer-links{
+        flex-direction:column;
+        gap:18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ANNOUNCEMENT -->
+
+<div class="announcement">
+    ONDITI — CELEBRATING AFRICAN HERITAGE THROUGH FASHION
+</div>
+
+<!-- HEADER -->
+
+<header>
+
+    <img src="images/banner.jpeg"
+         alt="ONDITI Logo"
+         class="logo">
+
+    <h1 class="brand">ONDITI</h1>
+
+    <p class="tagline">THE ART OF FASHION</p>
+
+</header>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <a href="index.html">HOME</a>
+
+    <a href="women.html">WOMEN</a>
+
+    <a href="men.html">MEN</a>
+
+    <a href="collection.html">COLLECTION</a>
+
+    <a href="bespoke.html">BESPOKE</a>
+
+    <a href="My Account.html">MY ACCOUNT</a>
+
+    <a href="cart.html" class="cart-link">
+        MY CART (<span id="cartCount">0</span>)
+    </a>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <p class="hero-label">
+            AFRICAN HERITAGE COLLECTION
+        </p>
+
+        <h2>Our Heritage.<br>Our Style.</h2>
+
+        <p>
+            Inspired by the beauty, colours, traditions and artistry
+            of African fashion. Discover ready-made designs that
+            celebrate culture, elegance and individuality.
+            From statement dresses to modern African menswear
+            and playful children's outfits, explore African fashion
+            reimagined by ONDITI.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#women" class="btn btn-green">
+                SHOP WOMEN
+            </a>
+
+            <a href="#men" class="btn btn-outline">
+                SHOP MEN
+            </a>
+
+            <a href="#kids" class="btn btn-outline">
+                SHOP CHILDREN
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- INTRO -->
+
+<section class="intro">
+
+    <p class="intro-label">
+        THE BEAUTY OF AFRICAN FASHION
+    </p>
+
+    <h2>Culture Woven Into Every Piece</h2>
+
+    <p>
+        African fashion is a celebration of craftsmanship,
+        creativity, heritage and expression.
+        We bring together African-inspired ready-made designs
+        for the entire family, made to be worn, celebrated
+        and remembered.
+    </p>
+
+</section>
+
+<!-- CATEGORIES -->
+
+<section class="category-strip">
+
+    <div class="category">
+
+        <h3>For Her</h3>
+
+        <p>
+            African dresses, skirts, matching sets,
+            statement silhouettes and modern elegance.
+        </p>
+
+    </div>
+
+    <div class="category">
+
+        <h3>For Him</h3>
+
+        <p>
+            African shirts, trousers, coordinated sets
+            and modern traditional-inspired style.
+        </p>
+
+    </div>
+
+    <div class="category">
+
+        <h3>For the Little Ones</h3>
+
+        <p>
+            African dresses, shirts, shorts, matching sets
+            and joyful styles for children.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- WOMEN -->
+
+<section class="product-section" id="women">
+
+    <div class="section-header">
+
+        <p class="label">AFRICAN WOMENSWEAR</p>
+
+        <h2>For Her</h2>
+
+        <p>
+            Bold prints, feminine silhouettes and beautiful
+            African-inspired ready-made designs.
+        </p>
+
+    </div>
+
+    <div class="products">
+
+        <!-- WOMEN 1 -->
+
+        <div class="product-card">
+
+            <img src="images/african couture.jpeg"
+                 alt="African couture dress">
+
+            <div class="product-info">
+
+                <p class="product-category">
+                    AFRICAN COUTURE
+                </p>
+
+                <h3>The Heritage Dress</h3>
+
+                <p>
+                    An elegant African-inspired statement dress.
+                </p>
+
+                <div class="price">KSh 8,500</div>
+
+                <select class="size">
+                    <option value="">Select Size</option>
+                    <option>S</option>
+                    <option>M</option>
+                    <option>L</option>
+                    <option>XL</option>
+                    <option>XXL</option>
+                </select>
+
+                <button class="add-btn"
+                onclick="addToCart('The Heritage Dress',8500,'images/african couture.jpeg',this)">
+                    ADD TO CART
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- WOMEN 2 -->
+
+        <div class="product-card">
+
+            <img src="images/african.jpeg"
+                 alt="African skirt and top">
+
+            <div class="product-info">
+
+                <p class="product-category">
+                    AFRICAN TWO-PIECE
+                </p>
+
+                <h3>The Culture Set</h3>
+
+                <p>
+                    A beautifully coordinated African skirt and top.
+                </p>
+
+                <div class="price">KSh 6,500</div>
+
+                <select class="size">
+                    <option value="">Select Size</option>
+                    <option>S</option>
+                    <option>M</option>
+                    <option>L</option>
+                    <option>XL</option>
+                    <option>XXL</option>
+                </select>
+
+                <button class="add-btn"
+                onclick="addToCart('The Culture Set',6500,'images/african.jpeg',this)">
+                    ADD TO CART
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- WOMEN 3 -->
+
+        <div class="product-card">
+
+            <img src="images/african wear.jpeg"
+                 alt="African fashion wear">
+
+            <div class="product-info">
+
+                <p class="product-category">
+                    AFRICAN READY-TO-WEAR
+                </p>
+
+                <h3>The African Muse</h3>
+
+                <p>
+                    Contemporary African-inspired elegance.
+                </p>
+
+                <div class="price">KSh 7,200</div>
+
+                <select class="size">
+                    <option value="">Select Size</option>
+                    <option>S</option>
+                    <option>M</option>
+                    <option>L</option>
+                    <option>XL</option>
+                    <option>XXL</option>
+                </select>
+
+                <button class="add-btn"
+                onclick="addToCart('The African Muse',7200,'images/african wear.jpeg',this)">
+                    ADD TO CART
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MEN -->
+
+<section class="product-section" id="men">
+
+    <div class="section-header">
+
+        <p class="label">AFRICAN MENSWEAR</p>
+
+        <h2>For Him</h2>
+
+        <p>
+            Modern African menswear with character,
+            confidence and timeless sophistication.
+        </p>
+
+    </div>
+
+    <div class="products">
+
+        <!-- MEN 1 -->
+
+        <div class="product-card">
+
+            <img src="images/men.jpeg"
+                 alt="African men's wear">
+
+            <div class="product-info">
+
+                <p class="product-category">
+                    AFRICAN MENSWEAR
+                </p>
+
+                <h3>The Heritage Shirt</h3>
+
+                <p>
+                    A modern African-inspired shirt for every occasion.
+                </p>
+
+                <div class="price">KSh 4,500</div>
+
+                <select class="size">
+                    <option value="">Select Size</option>
+                    <option>S</option>
+                    <option>M</option>
+                    <option>L</option>
+                    <option>XL</option>
+                    <option>XXL</option>
+                </select>
+
+                <button class="add-btn"
+                onclick="addToCart('The Heritage Shirt',4500,'images/men.jpeg',this)">
+                    ADD TO CART
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- MEN 2 -->
+
+        <div class="product-card">
+
+            <img src="images/african couture.jpeg"
+                 alt="African men's matching set">
+
+            <div class="product-info">
+
+                <p class="product-category">
+                    AFRICAN TWO-PIECE
+                </p>
+
+                <h3>The Royal Set</h3>
+
+                <p>
+                    A refined African-inspired matching outfit.
+                </p>
+
+                <div class="price">KSh 8,000</div>
+
+                <select class="size">
+                    <option value="">Select Size</option>
+                    <option>S</option>
+                    <option>M</option>
+                    <option>L</option>
+                    <option>XL</option>
+                    <option>XXL</option>
+                </select>
+
+                <button class="add-btn"
+                onclick="addToCart('The Royal Set',8000,'images/african couture.jpeg',this)">
+                    ADD TO CART
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- MEN 3 -->
+
+        <div class="product-card">
+
+            <img src="images/african.jpeg"
+                 alt="African men's fashion">
+
+            <div class="product-info">
+
+                <p class="product-category">
+                    CONTEMPORARY AFRICAN
+                </p>
+
+                <h3>The African Gentleman</h3>
+
+                <p>
+                    A statement look inspired by African artistry.
+                </p>
+
+                <div class="price">KSh 6,800</div>
+
+                <select class="size">
+                    <option value="">Select Size</option>
+                    <option>S</option>
+                    <option>M</option>
+                    <option>L</option>
+                    <option>XL</option>
+                    <option>XXL</option>
+                </select>
+
+                <button class="add-btn"
+                onclick="addToCart('The African Gentleman',6800,'images/african.jpeg',this)">
+                    ADD TO CART
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CHILDREN -->
+
+<section class="product-section" id="kids">
+
+    <div class="section-header">
+
+        <p class="label">AFRICAN CHILDREN'S COLLECTION</p>
+
+        <h2>For the Little Ones</h2>
+
+        <p>
+            Beautiful African-inspired outfits for little
+            personalities, special occasions and everyday adventures.
+        </p>
+
+    </div>
+
+    <div class="products">
+
+        <!-- KIDS 1 -->
+
+        <div class="product-card">
+
+            <img src="images/african wear.jpeg"
+                 alt="African children's outfit">
+
+            <div class="product-info">
+
+                <p class="product-category">
+                    CHILDREN'S AFRICAN WEAR
+                </p>
+
+                <h3>The Little Heritage</h3>
+
+                <p>
+                    A beautiful African-inspired outfit for children.
+                </p>
+
+                <div class="price">KSh 3,500</div>
+
+                <select class="size">
+                    <option value="">Select Age</option>
+                    <option>2 Years</option>
+                    <option>3 Years</option>
+                    <option>4 Years</option>
+                    <option>5 Years</option>
+                    <option>6 Years</option>
+                    <option>7 Years</option>
+                    <option>8 Years</option>
+                    <option>9 Years</option>
+                    <option>10 Years</option>
+                    <option>11 Years</option>
+                    <option>12 Years</option>
+                </select>
+
+                <button class="add-btn"
+                onclick="addToCart('The Liitle Heritage',3500,'images/african kids.jpeg',this)">
+                ADD TO CART
+            </button>
+
+        </div>
+
+    </div>
+
+        <div class="product-card">
+            <img src="images/African kids matching.jpeg"
+            alt="African children's matching set">
+
+            <div class="product-info">
+
+                <p class="product-category">
+                    CHILDREN'S TWO PIECE
+                </p>
+                <h3>The Little Royal</h3>
+                <p>
+                    A charming African-inspired matching set.
+                </p>
+
+                <div class="price">Ksh 3,200
+                </div>
+                <select class="size">
+                    <option value="">Select Age</option>
+                    <option>2 years</option>
+                    <option>3 years</option>
+                    <option>4 years</option>
+                    <option>5 years</option>
+                    <option>6 years</option>
+                    <option>7 years</option>
+                    <option>8 years</option>
+                    <option>9 years</option>
+                    <option>10 years</option>
+                    <option>11 years</option>
+                    <option>12 years</option>
+
+                </select>
+
+                <button class="add-btn"
+                onclick="addToCart('The Little Royal',3200,'images/kids two piece.jpeg',this)">
+                ADD TO CART
+                </button>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <img src="images/kids dress.jpeg"
+            alt="African Children's Dress">
+
+            <div class="product-info">
+                <p class="product-category">
+                    CHILDREN'S AFRICAN DRESS
+                </p>
+                <h3>The Little Princess</h3>
+                <p> 
+                    A delightful African-inspired dress for little girls.
+                </p>
+                <div class="price">Ksh 4,000</div>
+
+                <select class="size">
+                    <option value="">Select Age</option>
+                    <option>2 years</option>
+                    <option>3 years</option>
+                    <option>4 years</option>
+                    <option>5 years</option>
+                    <option>6 years</option>
+                    <option>7 years</option>
+                    <option>8 years</option>
+                    <option>9 years</option>
+                    <option>10 years</option>
+                    <option>11 years</option>
+                    <option>12 years</option>
+                </select>
+
+                <button class="add-btn"
+                onclick="addToCart('The Little Princess',4000,'images/kids african dress.jpeg',this)">
+                ADD TO CART
+                </button>
+            </div>
+
+
+        </div>
+    </div>
+
+</section>
+
+<section class="bespoke">
+    <p class="label">MADE JUST FOR YOU</p>
+    <h2>Your Culture. Your Design. Your story.</h2>
+
+    <p>
+        Love African fashion but want a designof your own?
+        Explore our bespoke experience and create a custom outfit inspired by your vision, your fabric and your style.
+    </p>
+    <a href="bespoke.html" class="btn">
+        DESIGN YOUR OWN OUTFIT
+    </a>
+
+</section>
+
+<footer class="footer" id="contact">
+    <div class="footer-brand">
+        <h3>ONDITI</h3>
+        <P>
+            THE ART OF FASHION
+        </P>
+        <P style="margin-top:20px;">
+            Elegance beyond expectations.
+            A fashion house where creativity, craftmanship and style meet.
+        </P>
+    </div>
+        <h4>EXPLORE</h4>
+        <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="women.html">Women</a>
+        <a href="men.html">Men</a>
+        <a href="bespoke.html">Custom Designs</a>
+        </div>
+</div>
+</div>
+    
+
+<div class="copyright">
+    &copy; 2026 ONDITI. All Rights Reserved.
+</div>
+</footer>
+
+<div class="toast" id="toast">
+    <p id="toastMessage"></p>
+
+    <div class="toast-buttons">
+        <button onclick="goToCart()">
+            VIEW CART
+        </button>
+        <button class="continue" onclick="closeToast()">
+            CONTINUE SHOPPING
+        </button>
+    </div>
+</div>
+<script>
+    const CART_KEY = "onditiCart";
+
+    function getCart(){
+        try{
+            return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+        }catch(error){
+            return[];
+        }
+    }
+
+    function updateCartCount(){
+        const cart = getCart();
+        const totalItems = cart.reduce((total,item)=>{
+            return total + Number(item.quantity || 0);
+
+        },0);
+
+        document.getElementById("cartCount").textContent = totalItems;
+
+    }
+    function addToCart(name,price,image,button){
+        const productCard = button.closest(".product-card");
+        const sizeSelect = productCard.querySelector(".size");
+        const selectedSize = sizeSelect.value;
+        
+        if(!selectedSize){
+            alert("Please select a size or age before adding this item to your cart");
+
+            sizeSelect.focus();
+
+            return;
+        }
+        let cart = getCart();
+
+        const existingItem = cart.find(item =>
+            item.name === name && item.size === selectedSize
+
+        );
+
+        if(existingItem){
+            existingItem.quantity = 
+            Number(existingItem.quantity || 1) + 1;
+        }else{
+            cart.push({
+                name:name,
+                price: price,
+                image:image,
+                size:selectedSize,
+                quantity:1
+            });
+        }
+
+        localStorage.setItem(CART_KEY,JSON.stringify(cart));
+        updateCartCount();
+
+        document.getElementById("toastMessage").textContent =
+        name + "(" + selectedSize + ") has been added to your cart.";
+
+        document.getElementById("toast").style.display = "block";
+    }
+
+function goToCart(){
+    window.location.href = "cart.html";
+}
+function closeToast(){
+    document.getElementById("toast").style.display = "none";
+}
+
+updateCartCount();
+</script>
+</body>
+</html>

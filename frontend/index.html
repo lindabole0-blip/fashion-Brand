@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ONDITI | The Art of Fashion</title>
+
+<style>
+:root{
+    --burgundy:#501526;
+    --burgundy-dark:#2b0d17;
+    --gold:#c6a15a;
+    --ivory:#f8f5f0;
+    --white:#ffffff;
+    --black:#181818;
+    --grey:#777777;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Segoe UI',Arial,sans-serif;
+    background:var(--ivory);
+    color:var(--black);
+    overflow-x:hidden;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+img{
+    max-width:100%;
+}
+
+/* ANNOUNCEMENT BAR */
+
+.announcement{
+    background:var(--burgundy-dark);
+    color:var(--gold);
+    text-align:center;
+    padding:12px;
+    font-size:11px;
+    letter-spacing:3px;
+}
+
+/* HEADER */
+
+header{
+    text-align:center;
+    background:var(--ivory);
+    padding:30px 15px 25px;
+}
+
+.brand-mark{
+    width:75px;
+    height:75px;
+    object-fit:contain;
+    margin:0 auto 10px;
+    display:block;
+}
+
+.brand-name{
+    font-family:Georgia,'Times New Roman',serif;
+    font-size:48px;
+    letter-spacing:10px;
+    color:var(--burgundy);
+}
+
+.brand-tagline{
+    letter-spacing:5px;
+    font-size:12px;
+    color:var(--gold);
+    margin-top:10px;
+}
+
+/* NAVIGATION */
+
+nav{
+    background:var(--black);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:17px;
+    padding:23px 15px;
+}
+
+nav a{
+    color:white;
+    font-size:12px;
+    letter-spacing:2px;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:var(--gold);
+}
+
+nav .cart-link{
+    color:var(--gold);
+}
+
+/* HERO */
+
+.hero{
+    position:relative;
+    min-height:620px;
+    background:
+    linear-gradient(rgba(30,8,15,.50),rgba(30,8,15,.45)),
+    url('images/home-hero.jpg');
+
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+    padding:50px 20px;
+}
+
+.hero-content{
+    max-width:800px;
+}
+
+.hero-label{
+    color:var(--gold);
+    letter-spacing:6px;
+    font-size:12px;
+    margin-bottom:25px;
+}
+
+.hero h2{
+    font-family:Georgia,'Times New Roman',serif;
+    font-size:65px;
+    font-weight:normal;
+    letter-spacing:3px;
+    line-height:1.2;
+    margin-bottom:25px;
+}
+
+.hero p{
+    line-height:2;
+    font-size:16px;
+    max-width:650px;
+    margin:auto;
+}
+
+.hero-buttons{
+    margin-top:35px;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.btn{
+    display:inline-block;
+    padding:16px 30px;
+    letter-spacing:2px;
+    font-size:12px;
+    border:1px solid var(--gold);
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn-gold{
+    background:var(--gold);
+    color:var(--black);
+}
+
+.btn-outline{
+    background:transparent;
+    color:white;
+}
+
+.btn:hover{
+    background:white;
+    color:var(--burgundy);
+}
+
+/* SECTION INTRO */
+
+.section-heading{
+    text-align:center;
+    padding:90px 20px 40px;
+}
+
+.section-heading .label{
+    color:var(--gold);
+    letter-spacing:5px;
+    font-size:12px;
+    margin-bottom:18px;
+}
+
+.section-heading h2{
+    font-family:Georgia,'Times New Roman',serif;
+    font-size:42px;
+    font-weight:normal;
+    color:var(--burgundy);
+}
+
+.section-heading p{
+    color:var(--grey);
+    max-width:600px;
+    margin:20px auto 0;
+    line-height:1.8;
+}
+
+/* FOUNDER */
+
+.founder-section{
+    padding:20px 8% 90px;
+}
+
+.founder-container{
+    max-width:1150px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    gap:60px;
+}
+
+.founder-image-wrap{
+    position:relative;
+}
+
+.founder-image{
+    width:100%;
+    height:600px;
+    object-fit:cover;
+    display:block;
+}
+
+.founder-image-wrap:after{
+    content:"";
+    position:absolute;
+    border:1px solid var(--gold);
+    top:15px;
+    left:15px;
+    right:-15px;
+    bottom:-15px;
+    z-index:-1;
+}
+
+.founder-caption{
+    text-align:center;
+    font-style:italic;
+    color:var(--burgundy);
+    margin-top:20px;
+    font-family:Georgia,serif;
+    font-size:18px;
+}
+
+.founder-text .label{
+    color:var(--gold);
+    letter-spacing:4px;
+    font-size:12px;
+    margin-bottom:20px;
+}
+
+.founder-text h2{
+    font-family:Georgia,serif;
+    color:var(--burgundy);
+    font-size:42px;
+    font-weight:normal;
+    line-height:1.3;
+    margin-bottom:25px;
+}
+
+.founder-text p{
+    color:#555;
+    line-height:2;
+    margin-bottom:20px;
+}
+
+.founder-signature{
+    font-family:Georgia,serif;
+    color:var(--burgundy);
+    font-size:26px;
+    font-style:italic;
+    margin-top:25px;
+}
+
+/* EDITORIAL */
+
+.editorial{
+    background:var(--burgundy-dark);
+    color:white;
+    padding:90px 8%;
+}
+
+.editorial-title{
+    text-align:center;
+    margin-bottom:55px;
+}
+
+.editorial-title .label{
+    color:var(--gold);
+    letter-spacing:5px;
+    font-size:12px;
+    margin-bottom:20px;
+}
+
+.editorial-title h2{
+    font-family:Georgia,serif;
+    font-weight:normal;
+    font-size:45px;
+}
+
+.editorial-grid{
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:35px;
+}
+
+.editorial-card{
+    position:relative;
+    overflow:hidden;
+}
+
+.editorial-card img{
+    width:100%;
+    height:620px;
+    object-fit:cover;
+    display:block;
+    transition:transform .6s;
+}
+
+.editorial-card:hover img{
+    transform:scale(1.04);
+}
+
+.editorial-overlay{
+    position:absolute;
+    bottom:0;
+    left:0;
+    right:0;
+    padding:50px 25px 30px;
+    background:linear-gradient(transparent,rgba(0,0,0,.85));
+}
+
+.editorial-overlay h3{
+    font-family:Georgia,serif;
+    font-size:35px;
+    font-weight:normal;
+    margin-bottom:12px;
+}
+
+.editorial-overlay p{
+    line-height:1.8;
+    color:#e8e8e8;
+    margin-bottom:20px;
+}
+
+.editorial-overlay a{
+    display:inline-block;
+    color:var(--gold);
+    letter-spacing:2px;
+    font-size:12px;
+    border-bottom:1px solid var(--gold);
+    padding-bottom:8px;
+}
+
+/* FEATURED PIECES */
+
+.featured{
+    padding:30px 5% 100px;
+}
+
+.featured-grid{
+    max-width:1250px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+}
+
+.featured-card{
+    background:white;
+    border:1px solid #e8e1df;
+}
+
+.featured-card img{
+    width:100%;
+    height:430px;
+    object-fit:cover;
+    display:block;
+}
+
+.featured-info{
+    text-align:center;
+    padding:25px;
+}
+
+.featured-info h3{
+    font-family:Georgia,serif;
+    font-size:24px;
+    color:var(--burgundy);
+    font-weight:normal;
+    margin-bottom:12px;
+}
+
+.featured-info p{
+    color:#777;
+    line-height:1.8;
+    font-size:14px;
+}
+
+.featured-price{
+    color:var(--gold);
+    font-size:20px;
+    font-weight:bold;
+    margin:20px 0;
+}
+
+.featured-btn{
+    width:100%;
+    background:var(--burgundy);
+    color:white;
+    border:none;
+    padding:15px;
+    cursor:pointer;
+    letter-spacing:2px;
+    transition:.3s;
+}
+
+.featured-btn:hover{
+    background:var(--gold);
+    color:var(--black);
+}
+
+/* COLLECTION CTA */
+
+.collection-cta{
+    background:linear-gradient(135deg,var(--burgundy),#815062);
+    text-align:center;
+    color:white;
+    padding:100px 20px;
+}
+
+.collection-cta .label{
+    color:var(--gold);
+    letter-spacing:5px;
+    font-size:12px;
+    margin-bottom:20px;
+}
+
+.collection-cta h2{
+    font-family:Georgia,serif;
+    font-weight:normal;
+    font-size:45px;
+    margin-bottom:25px;
+}
+
+.collection-cta p{
+    max-width:650px;
+    margin:auto;
+    line-height:1.9;
+    color:#eee;
+}
+
+.collection-cta .btn{
+    margin-top:35px;
+}
+
+/* FOOTER - STANDARD ONDITI FOOTER */
+
+footer{
+    background:var(--black);
+    color:white;
+    text-align:center;
+    padding:55px 20px;
+}
+
+footer h3{
+    font-family:Georgia,serif;
+    font-size:30px;
+    letter-spacing:5px;
+    color:white;
+}
+
+footer .footer-tagline{
+    color:var(--gold);
+    letter-spacing:3px;
+    margin-top:12px;
+    font-size:12px;
+}
+
+.footer-links{
+    margin:30px auto;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.footer-links a{
+    color:white;
+    font-size:13px;
+    transition:.3s;
+}
+
+.footer-links a:hover{
+    color:var(--gold);
+}
+
+.footer-divider{
+    max-width:700px;
+    height:1px;
+    background:#444;
+    margin:30px auto;
+}
+
+footer .copyright{
+    color:#aaa;
+    font-size:13px;
+    margin-top:20px;
+}
+
+footer .footer-message{
+    color:#ccc;
+    margin-top:20px;
+    line-height:1.8;
+}
+
+/* NOTIFICATION */
+
+.toast{
+    position:fixed;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+    background:var(--burgundy-dark);
+    color:white;
+    border:1px solid var(--gold);
+    padding:20px;
+    width:90%;
+    max-width:450px;
+    z-index:9999;
+    display:none;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+
+.toast p{
+    line-height:1.7;
+}
+
+.toast-buttons{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-top:15px;
+    flex-wrap:wrap;
+}
+
+.toast-buttons button{
+    border:none;
+    padding:12px 15px;
+    cursor:pointer;
+    background:var(--gold);
+    color:black;
+}
+
+.toast-buttons .continue{
+    background:white;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .founder-container{
+        grid-template-columns:1fr;
+        gap:45px;
+    }
+
+    .founder-image{
+        height:500px;
+    }
+
+    .editorial-grid{
+        grid-template-columns:1fr;
+    }
+
+    .editorial-card img{
+        height:550px;
+    }
+
+    .featured-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .hero h2{
+        font-size:50px;
+    }
+}
+
+@media(max-width:600px){
+
+    .brand-name{
+        font-size:34px;
+        letter-spacing:6px;
+    }
+
+    .brand-mark{
+        width:65px;
+        height:65px;
+    }
+
+    nav{
+        gap:15px;
+        padding:22px 10px;
+    }
+
+    nav a{
+        font-size:11px;
+    }
+
+    .hero{
+        min-height:500px;
+    }
+
+    .hero h2{
+        font-size:38px;
+    }
+
+    .hero p{
+        font-size:14px;
+    }
+
+    .section-heading h2{
+        font-size:32px;
+    }
+
+    .founder-section{
+        padding:20px 7% 70px;
+    }
+
+    .founder-image{
+        height:430px;
+    }
+
+    .founder-text h2{
+        font-size:34px;
+    }
+
+    .editorial{
+        padding:70px 7%;
+    }
+
+    .editorial-title h2{
+        font-size:35px;
+    }
+
+    .editorial-card img{
+        height:430px;
+    }
+
+    .editorial-overlay h3{
+        font-size:28px;
+    }
+
+    .featured-grid{
+        grid-template-columns:1fr;
+    }
+
+    .featured-card img{
+        height:400px;
+    }
+
+    .collection-cta h2{
+        font-size:35px;
+    }
+
+    .footer-links{
+        flex-direction:column;
+        gap:18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ANNOUNCEMENT -->
+
+<div class="announcement">
+    THE HOUSE OF ONDITI — WHERE STYLE BECOMES ART
+</div>
+
+<!-- HEADER -->
+
+<header>
+
+    <img src="images/banner.jpeg"
+         alt="ONDITI logo"
+         class="brand-mark">
+
+    <h1 class="brand-name">ONDITI</h1>
+
+    <p class="brand-tagline">THE ART OF FASHION</p>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <p class="hero-label">WELCOME TO THE HOUSE</p>
+
+        <h2>Elegance.<br>Identity.<br>Onditi.</h2>
+
+        <p>
+            A fashion house inspired by elegance, individuality
+            and the art of dressing beautifully.
+            Discover a world where every piece tells a story
+            and every detail reflects sophistication.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="login.html" class="btn btn-gold">
+                EXPLORE THE COLLECTION
+            </a>
+
+            <a href="booking.html" class="btn btn-outline">
+                CUSTOM DESIGNS
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOUNDER -->
+
+<section class="section-heading">
+
+    <p class="label">BEHIND THE HOUSE</p>
+
+    <h2>The Vision Behind Onditi</h2>
+
+    <p>
+        Every great fashion house begins with a vision.
+        Ours is built on creativity, confidence,
+        craftsmanship and a love for beautiful clothing.
+    </p>
+
+</section>
+
+<section class="founder-section">
+
+    <div class="founder-container">
+
+        <div class="founder-image-wrap">
+
+            <img src="images/founder.jpeg"
+                 alt="Founder of Onditi"
+                 class="founder-image">
+
+            <p class="founder-caption">
+                MR Andy Onditi (Founder)
+            </p>
+
+        </div>
+
+        <div class="founder-text">
+
+            <p class="label">OUR FOUNDER</p>
+
+            <h2>A Vision Crafted Into a Fashion House</h2>
+
+            <p>
+                Onditi was born from a vision to create a fashion
+                house that celebrates elegance, individuality
+                and confidence.
+            </p>
+
+            <p>
+                Through timeless silhouettes, thoughtful designs
+                and a passion for fashion, the house seeks to
+                create pieces that inspire people to express
+                themselves beautifully.
+            </p>
+
+            <p>
+                From everyday fashion to carefully crafted
+                couture, Onditi is a celebration of style,
+                creativity and the beauty of dressing with intention.
+            </p>
+
+            <div class="founder-signature">
+                Onditi The Brand
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EDITORIAL -->
+
+<section class="editorial">
+
+    <div class="editorial-title">
+
+        <p class="label">OUR WORLD</p>
+
+        <h2>The Art of Fashion</h2>
+
+    </div>
+
+    <div class="editorial-grid">
+
+        <!-- THE ART OF FASHION -->
+
+        <div class="editorial-card">
+
+            <img src="images/models.jpeg"
+                 alt="Onditi fashion editorial">
+
+            <div class="editorial-overlay">
+
+                <h3>The Art of Fashion</h3>
+
+                <p>
+                    Fashion is more than what you wear.
+                    It is an expression of identity,
+                    confidence and imagination.
+                </p>
+
+                <a href="women.html">DISCOVER OUR STYLE</a>
+
+            </div>
+
+        </div>
+
+        <!-- THE BIG HOUSE -->
+
+        <div class="editorial-card">
+
+            <img src="images/big-house.jpg"
+                 alt="Onditi fashion house collection">
+
+            <div class="editorial-overlay">
+
+                <h3>The Big House</h3>
+
+                <p>
+                    Discover the world of Onditi.
+                    From everyday essentials to statement pieces,
+                    explore the spirit of our fashion house.
+                </p>
+
+                <a href="collections.html">EXPLORE THE HOUSE</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FEATURED PIECES -->
+
+<section class="section-heading">
+
+    <p class="label">CURATED FOR YOU</p>
+
+    <h2>Featured Pieces</h2>
+
+    <p>
+        A selection of pieces that embody the signature
+        elegance and creativity of the Onditi fashion house.
+    </p>
+
+</section>
+
+<section class="featured">
+
+    <div class="featured-grid">
+
+        <!-- FEATURED ITEM 1 -->
+
+        <div class="featured-card">
+
+            <img src="images/women dress.jpeg"
+                 alt="Luxury Evening Dress">
+
+            <div class="featured-info">
+
+                <h3>Luxury Evening Dress</h3>
+
+                <p>
+                    A statement of elegance designed
+                    for unforgettable occasions.
+                </p>
+
+                <div class="featured-price">
+                    KSh 18,000
+                </div>
+
+                <button class="featured-btn"
+                    onclick="addFeaturedToCart('Luxury Evening Dress',18000,'images/women dress.jpeg')">
+                    ADD TO CART
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- FEATURED ITEM 2 -->
+
+        <div class="featured-card">
+
+            <img src="images/suit A.jpeg"
+                 alt="Classic Designer Suit">
+
+            <div class="featured-info">
+
+                <h3>Classic Designer Suit</h3>
+
+                <p>
+                    Timeless tailoring and refinement
+                    for the modern gentleman.
+                </p>
+
+                <div class="featured-price">
+                    KSh 35,000
+                </div>
+
+                <button class="featured-btn"
+                    onclick="addFeaturedToCart('Classic Designer Suit',35000,'images/suit A.jpeg')">
+                    ADD TO CART
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- FEATURED ITEM 3 -->
+
+        <div class="featured-card">
+
+            <img src="images/african couture.jpeg"
+                 alt="African Couture Dress">
+
+            <div class="featured-info">
+
+                <h3>African Couture Dress</h3>
+
+                <p>
+                    Celebrating African elegance,
+                    craftsmanship and culture.
+                </p>
+
+                <div class="featured-price">
+                    KSh 25,000
+                </div>
+
+                <button class="featured-btn"
+                    onclick="addFeaturedToCart('African Couture Dress',25000,'images/african couture.jpeg')">
+                    ADD TO CART
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="featured-card">
+
+            <img src="images/ruracio.jpeg"
+                 alt="African Traditional wedding attire">
+
+            <div class="featured-info">
+
+                <h3>African traditional wedding attire</h3>
+
+                <p>
+                    Celebrating the elegance of African wedding,
+                    craftsmanship and culture.
+                </p>
+
+                <div class="featured-price">
+                    KSh 67,000
+                </div>
+
+                <button class="featured-btn"
+                    onclick="addFeaturedToCart('African Couture Dress',25000,'images/ruracio.jpeg')">
+                    ADD TO CART
+                </button>
+            </div>
+        </div>
+
+        <div class="featured-card">
+
+            <img src="images/Kids A.jpeg"
+                 alt="African Kids Couture">
+
+            <div class="featured-info">
+
+                <h3>African Kids Couture</h3>
+
+                <p>
+                    Little angels, big personality
+                    with pure elegance.
+                </p>
+
+                <div class="featured-price">
+                    KSh 10,000
+                </div>
+
+                <button class="featured-btn"
+                    onclick="addFeaturedToCart('African Couture Dress',25000,'images/african-dress.jpg')">
+                    ADD TO CART
+                </button>
+
+            </div>
+        </div>
+
+        <div class="featured-card">
+
+            <img src="images/Family A"
+                 alt="African Family Attire">
+
+            <div class="featured-info">
+
+                <h3>African Family  Attire</h3>
+
+                <p>
+                    Art of family elegance with exceptional designs.
+                </p>
+
+                <div class="featured-price">
+                    KSh 70,000
+                </div>
+
+                <button class="featured-btn"
+                    onclick="addFeaturedToCart('African Couture Dress',25000,'images/african-dress.jpg')">
+                    ADD TO CART
+                </button>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- COLLECTION CALL TO ACTION -->
+
+<section class="collection-cta">
+
+    <p class="label">THE ONDITI EXPERIENCE</p>
+
+    <h2>Discover Your Signature Style</h2>
+
+    <p>
+        Explore ready-to-wear fashion, discover our custom designs
+        or book a fitting to bring your vision to life.
+        At Onditi, fashion is personal.
+    </p>
+
+    <a href="collections.html" class="btn btn-gold">
+        EXPLORE THE COLLECTION
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>ONDITI</h3>
+
+    <p class="footer-tagline">
+        THE ART OF FASHION
+    </p>
+
+    <div class="footer-links">
+
+        <a href="index.html">Home</a>
+
+        <a href="women.html">Women</a>
+
+        <a href="men.html">Men</a>
+
+        <a href="collections.html">Collection</a>
+
+        <a href="bespoke.html">Book a Fitting</a>
+
+        <a href="My Account.html">My Account</a>
+
+        <a href="tracking.html">Track Order</a>
+
+        <a href="cart.html">Shopping Cart</a>
+
+    </div>
+
+    <div class="footer-divider"></div>
+
+    <p class="footer-message">
+        Elegance is not just worn. It is experienced.
+    </p>
+
+    <p class="copyright">
+        &copy; 2026 ONDITI. All rights reserved.
+    </p>
+
+</footer>
+
+<!-- CART NOTIFICATION -->
+
+<div class="toast" id="toast">
+
+    <p id="toastMessage"></p>
+
+    <div class="toast-buttons">
+
+        <button onclick="goToCart()">
+            VIEW CART
+        </button>
+
+        <button class="continue" onclick="closeToast()">
+            CONTINUE SHOPPING
+        </button>
+
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const CART_KEY = "onditiCart";
+
+function getCart(){
+
+    try{
+        return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+    }catch(error){
+        return [];
+    }
+
+}
+
+function updateCartCount(){
+    const cart = getCart();
+
+    const totalItems = cart.reduce((total,item)=>{
+        return total + Number(item.quantity || 0);
+    },0);
+
+    document.getElementById("cartCount").textContent = totalItems;
+
+}
+
+function addFeaturedToCart(name,price,image){
+
+    let cart = getCart();
+
+    // Featured pieces are currently sold without
+    // size selection on the homepage.
+
+    const size = "Standard";
+
+    const existingItem = cart.find(item =>
+        item.name === name && item.size === size
+    );
+
+    if(existingItem){
+
+        existingItem.quantity =
+            Number(existingItem.quantity || 1) + 1;
+
+    }else{
+
+        cart.push({
+            name:name,
+            price:price,
+            image:image,
+            size:size,
+            quantity:1
+        });
+    }
+    localStorage.setItem(CART_KEY,JSON.stringify(cart));
+
+    updateCartCount();
+
+    document.getElementById("toastMessage").textContent = 
+    name + "has been added to your shopping cart.";
+
+    document.getElementById("toast").style.display = "block";
+}
+function goToCart(){
+    window.location.href = "cart.html";
+}
+function closeToast(){
+    document.getElementById("toast").style.display = "none";
+}
+updateCartCount();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book an Appointment | ONDITI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --burgundy: #641b30;
+    --gold: #c5a46d;
+    --black: #111111;
+    --white: #ffffff;
+    --grey: #f4f2f0;
+    --dark-grey: #555;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    color: var(--black);
+    background: var(--white);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ANNOUNCEMENT */
+
+.announcement {
+    background: var(--burgundy);
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* HEADER */
+
+header {
+    padding: 22px 7%;
+    text-align: center;
+    background: white;
+    border-bottom: 1px solid #eee;
+}
+
+.logo-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo-area img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    margin-bottom: 5px;
+}
+
+.logo-area h1 {
+    font-size: 32px;
+    letter-spacing: 7px;
+    color: var(--burgundy);
+}
+
+.logo-area p {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 23px;
+    margin-top: 22px;
+}
+
+nav a {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 430px;
+    background:
+        linear-gradient(rgba(0,0,0,0.48), rgba(0,0,0,0.48)),
+        url("images/appointment.jpeg");
+    background-position: center;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 40px 20px;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero h2 {
+    font-size: clamp(35px, 6vw, 65px);
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 15px;
+    letter-spacing: 1px;
+    max-width: 600px;
+    margin: auto;
+}
+
+.gold-line {
+    width: 65px;
+    height: 2px;
+    background: var(--gold);
+    margin: 20px auto;
+}
+
+/* INTRO */
+
+.intro {
+    padding: 65px 7%;
+    text-align: center;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.intro h2 {
+    font-size: 35px;
+    color: var(--burgundy);
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.intro p {
+    color: var(--dark-grey);
+    font-size: 15px;
+}
+
+/* APPOINTMENT TYPES */
+
+.types-section {
+    padding: 50px 7%;
+    background: var(--grey);
+}
+
+.section-title {
+    text-align: center;
+    color: var(--burgundy);
+    font-size: 32px;
+    font-weight: normal;
+    margin-bottom: 40px;
+}
+
+.types-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.type-card {
+    background: white;
+    text-align: center;
+    padding: 35px 25px;
+    border: 1px solid #e8e2dc;
+    transition: 0.3s;
+}
+
+.type-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+}
+
+.type-card .number {
+    font-size: 28px;
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.type-card h3 {
+    color: var(--burgundy);
+    font-size: 20px;
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+.type-card p {
+    font-size: 14px;
+    color: var(--dark-grey);
+}
+
+/* BOOKING FORM */
+
+.booking-section {
+    padding: 80px 7%;
+}
+
+.booking-container {
+    max-width: 950px;
+    margin: auto;
+}
+
+.booking-container h2 {
+    text-align: center;
+    color: var(--burgundy);
+    font-size: 38px;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.booking-description {
+    text-align: center;
+    color: var(--dark-grey);
+    margin-bottom: 45px;
+}
+
+form {
+    background: white;
+    padding: 40px;
+    border: 1px solid #e8e2dc;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: var(--burgundy);
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d8d4d0;
+    background: white;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--gold);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 130px;
+}
+
+.form-note {
+    background: var(--grey);
+    padding: 20px;
+    margin: 30px 0;
+    font-size: 13px;
+    color: var(--dark-grey);
+    border-left: 3px solid var(--gold);
+}
+
+.submit-btn {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    background: var(--burgundy);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background: var(--black);
+}
+
+.checkbox-group {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 25px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: var(--dark-grey);
+}
+
+.checkbox-group input {
+    width: auto;
+    margin-top: 5px;
+}
+
+/* CONTACT INFO */
+
+.contact-section {
+    background: var(--burgundy);
+    color: white;
+    padding: 60px 7%;
+    text-align: center;
+}
+
+.contact-section h2 {
+    font-size: 32px;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.contact-section p {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--black);
+    color: white;
+    padding: 55px 7% 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 35px;
+}
+
+.footer-column h3 {
+    color: var(--gold);
+    font-size: 17px;
+    margin-bottom: 18px;
+    font-weight: normal;
+}
+
+.footer-column p {
+    color: #ccc;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.footer-column a {
+    display: block;
+    color: #ccc;
+    font-size: 13px;
+    margin-bottom: 10px;
+    transition: 0.3s;
+}
+
+.footer-column a:hover {
+    color: var(--gold);
+}
+
+.footer-bottom {
+    border-top: 1px solid #444;
+    margin-top: 40px;
+    padding-top: 20px;
+    text-align: center;
+    color: #aaa;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .types-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 20px 4%;
+    }
+
+    nav {
+        gap: 13px;
+    }
+
+    nav a {
+        font-size: 10px;
+    }
+
+    .hero {
+        min-height: 350px;
+    }
+
+    .intro {
+        padding: 45px 6%;
+    }
+
+    .types-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-section {
+        padding: 50px 5%;
+    }
+
+    form {
+        padding: 22px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .booking-container h2 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ANNOUNCEMENT -->
+<div class="announcement">
+    ONDITI — AN EXPERIENCE OF ELEGANCE
+</div>
+
+<!-- HEADER -->
+<header>
+    <div class="logo-area">
+        <img src="images/banner.jpeg" alt="ONDITI Logo">
+        <h1>ONDITI</h1>
+        <p>FASHION HOUSE</p>
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="women.html">Women</a>
+        <a href="men.html">Men</a>
+        <a href="collection.html">Collections</a>
+        <a href="african.html">African Wear</a>
+        <a href="bespoke.html">Bespoke</a>
+        <a href="cart.html">Cart</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <h2>Book Your Appointment</h2>
+        <div class="gold-line"></div>
+        <p>
+            Discover the art of personalized fashion.
+            Book a consultation, fitting or styling session
+            and let us bring your vision to life.
+        </p>
+    </div>
+</section>
+
+<!-- INTRO -->
+<section class="intro">
+    <h2>Fashion, Made Personal</h2>
+
+    <p>
+        At ONDITI, we believe every garment should tell a story.
+        Our appointments provide an opportunity to discuss your
+        personal style, explore fabrics, take measurements, plan
+        bespoke designs and experience our craftsmanship.
+        Whether you are preparing for a special occasion or
+        creating a wardrobe that reflects you, we are here to help.
+    </p>
+</section>
+
+<!-- APPOINTMENT TYPES -->
+<section class="types-section">
+    <h2 class="section-title">Our Appointment Services</h2>
+
+    <div class="types-grid">
+
+        <div class="type-card">
+            <div class="number">01</div>
+            <h3>Bespoke Consultation</h3>
+            <p>
+                Discuss your custom outfit ideas, fabrics,
+                silhouettes, inspiration and personal preferences.
+            </p>
+        </div>
+
+        <div class="type-card">
+            <div class="number">02</div>
+            <h3>Fitting Appointment</h3>
+            <p>
+                Arrange fittings, adjustments and measurements
+                for garments being created or tailored.
+            </p>
+        </div>
+
+        <div class="type-card">
+            <div class="number">03</div>
+            <h3>Styling Consultation</h3>
+            <p>
+                Explore outfit choices, styling ideas,
+                wardrobe preferences and special occasion looks.
+            </p>
+        </div>
+
+        <div class="type-card">
+            <div class="number">04</div>
+            <h3>Bridal Consultation</h3>
+            <p>
+                Discuss bridal gowns, wedding outfits,
+                bridesmaid designs and wedding styling.
+            </p>
+        </div>
+
+        <div class="type-card">
+            <div class="number">05</div>
+            <h3>African Wear Consultation</h3>
+            <p>
+                Explore African-inspired designs, fabric choices,
+                traditional outfits and contemporary silhouettes.
+            </p>
+        </div>
+
+        <div class="type-card">
+            <div class="number">06</div>
+            <h3>General Fashion Consultation</h3>
+            <p>
+                Meet with us to discuss your fashion needs,
+                clothing orders, preferences and ideas.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- BOOKING FORM -->
+<section class="booking-section">
+    <div class="booking-container">
+
+        <h2>Request an Appointment</h2>
+
+        <p class="booking-description">
+            Fill in the details below to request an appointment.
+            Our team will review your request and confirm availability.
+        </p>
+
+        <form id="appointmentForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name"
+                    placeholder="Your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone"
+                    placeholder="e.g. 07XXXXXXXX" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email"
+                    placeholder="Your email address">
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Location *</label>
+                    <input type="text" id="location" name="location"
+                    placeholder="Your town or location" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="type">Appointment Type *</label>
+                    <select id="type" name="type" required>
+                        <option value="">Select appointment type</option>
+                        <option value="Bespoke Consultation">Bespoke Consultation</option>
+                        <option value="Fitting Appointment">Fitting Appointment</option>
+                        <option value="Styling Consultation">Styling Consultation</option>
+                        <option value="Bridal Consultation">Bridal Consultation</option>
+                        <option value="African Wear Consultation">African Wear Consultation</option>
+                        <option value="General Fashion Consultation">General Fashion Consultation</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="method">Appointment Method *</label>
+                    <select id="method" name="method" required>
+                        <option value="">Choose method</option>
+                        <option value="In Person">In Person</option>
+                        <option value="Virtual">Virtual Consultation</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Preferred Date *</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="time">Preferred Time *</label>
+                    <select id="time" name="time" required>
+                        <option value="">Select time</option>
+                        <option value="9:00 AM">9:00 AM</option>
+                        <option value="10:00 AM">10:00 AM</option>
+                        <option value="11:00 AM">11:00 AM</option>
+                        <option value="12:00 PM">12:00 PM</option>
+                        <option value="1:00 PM">1:00 PM</option>
+                        <option value="2:00 PM">2:00 PM</option>
+                        <option value="3:00 PM">3:00 PM</option>
+                        <option value="4:00 PM">4:00 PM</option>
+                        <option value="5:00 PM">5:00 PM</option>
+                    </select>
+                </div>
+
+                <div class="form-group full">
+                    <label for="occasion">Occasion (if applicable)</label>
+                    <input type="text" id="occasion" name="occasion"
+                    placeholder="Wedding, birthday, graduation, dinner, etc.">
+                </div>
+
+                <div class="form-group full">
+                    <label for="details">Tell Us More About Your Appointment</label>
+                    <textarea id="details" name="details"
+                    placeholder="Tell us what you would like to discuss, the outfits you need, your preferences or any other relevant details."></textarea>
+                </div>
+
+            </div>
+
+            <div class="form-note">
+                <strong>Appointment confirmation:</strong>
+                Submitting this request does not automatically
+                confirm your appointment. Your requested date and
+                time are subject to availability and confirmation
+                by ONDITI.
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="consent" required>
+                <label for="consent">
+                    I understand that this is an appointment request
+                    and that ONDITI will contact me to confirm
+                    availability.
+                </label>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Request Appointment
+            </button>
+
+        </form>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section">
+    <h2>We Look Forward to Meeting You</h2>
+
+    <p>
+        Let us make your fashion experience exceptional.
+    </p>
+
+    <p>
+        For appointment inquiries, you can also reach us
+        through our official customer service channels.
+    </p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="footer-grid">
+
+        <div class="footer-column">
+            <h3>ONDITI</h3>
+            <p>
+                A fashion house devoted to elegance,
+                individuality, craftsmanship and timeless style.
+            </p>
+        </div>
+
+        <div class="footer-column">
+            <h3>Explore</h3>
+            <a href="index.html">Home</a>
+            <a href="women.html">Women's Fashion</a>
+            <a href="men.html">Men's Fashion</a>
+            <a href="collections.html">Collections</a>
+            <a href="african.html">African Wear</a>
+            <a href="bespoke.html">Bespoke</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>Customer Service</h3>
+            <a href="contact.html">Contact</a>
+            <a href="tracking.html">Track Order</a>
+            <a href="checkout.html">Checkout</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>My Account</h3>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+            <a href="My Account.html">My Account</a>
+            <a href="cart.html">Shopping Cart</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        &copy; 2026 ONDITI Fashion House. All Rights Reserved.
+    </div>
+
+</footer>
+
+<script>
+const dateInput = document.getElementById("date");
+
+// Prevent selecting dates in the past.
+const today = new Date();
+const localToday = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+dateInput.min = localToday;
+
+document.getElementById("appointmentForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const appointment = {
+        id: "APT-" + Date.now(),
+        name: document.getElementById("name").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        location: document.getElementById("location").value.trim(),
+        type: document.getElementById("type").value,
+        method: document.getElementById("method").value,
+        date: document.getElementById("date").value,
+        time: document.getElementById("time").value,
+        occasion: document.getElementById("occasion").value.trim(),
+        details: document.getElementById("details").value.trim(),
+        status: "Pending Confirmation",
+        submittedAt: new Date().toISOString()
+    };
+
+    try {
+        const existing = JSON.parse(
+            localStorage.getItem("onditiAppointmentRequests") || "[]"
+        );
+
+        existing.push(appointment);
+
+        localStorage.setItem(
+            "onditiAppointmentRequests",
+            JSON.stringify(existing)
+        );
+
+        alert(
+            "Your appointment request has been recorded in this browser. " +
+            "This is not yet a real submission to ONDITI. " +
+            "The online booking service will be connected to our server."
+        );
+
+        this.reset();
+
+    } catch (error) {
+        alert("Unable to save the request in this browser.");
+    }
+
+});
+</script>
+
+</body>
+</html>
